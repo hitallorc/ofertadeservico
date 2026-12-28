@@ -63,11 +63,12 @@
                 <button id="btnInstallPwa" type="button" class="hidden text-xs font-semibold text-navy border border-navy/30 rounded-lg px-2.5 py-1.5 hover:bg-slate-50 transition">
                     Instalar App
                 </button>
-                <button id="btnOpenChatsHeader" type="button" class="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-navy px-2.5 py-1.5 rounded-lg transition">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <button id="btnOpenChatsHeader" type="button" class="hidden items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-navy px-2.5 py-1.5 rounded-lg transition relative">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
                     </svg>
-                    Chat
+                    <span>Chat</span>
+                    <span id="chatBadgeHeader" aria-live="polite" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold leading-none items-center justify-center">0</span>
                 </button>
                 <button id="btnAuthHeader" type="button" class="text-sm font-semibold text-navy hover:bg-slate-100 px-3 py-2 rounded-lg transition">
                     Entrar
@@ -303,9 +304,12 @@
             </span>
         </button>
         <button type="button" data-mobile-nav="chat" class="flex flex-col items-center justify-center gap-0.5">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
-            </svg>
+            <span class="relative inline-flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+                </svg>
+                <span id="chatBadgeMobile" aria-live="polite" class="hidden absolute -top-1.5 -right-2.5 min-w-[16px] h-[16px] px-1 rounded-full bg-red-600 text-white text-[9px] font-bold leading-none items-center justify-center ring-2 ring-white">0</span>
+            </span>
             Chat
         </button>
         <button type="button" data-mobile-nav="profile" class="flex flex-col items-center justify-center gap-0.5">
@@ -737,9 +741,11 @@
         } from './js/db.js';
         import {
             getOrCreateChat, fetchMyChats, fetchMessages, sendMessage,
+            fetchUnreadCounts, markChatAsRead, subscribeToIncomingMessages,
             subscribeToChat, closeDealAndReview
         } from './js/chat.js';
 
+        const BASE_TITLE = document.title;
         const INITIAL_VISIBLE_COUNT = 6;
         const CITY_CACHE_KEY = 'ofertadeservico_br_cities_v1';
         const CITY_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
@@ -846,6 +852,11 @@
             chats: [],
             activeChat: null,
             unsubscribeChat: null,
+            trackedUserId: null,
+            unsubscribeIncoming: null,
+            unreadTotal: 0,
+            unreadByChat: {},
+            unreadReqSeq: 0,
             selectedStar: 5,
             deferredInstallPrompt: null,
             locating: false
@@ -916,6 +927,91 @@
                 return { city: match[1].trim(), state: match[2].toUpperCase() };
             }
             return { city: text, state: '' };
+        }
+
+        // --- Contador de mensagens não lidas ---
+        function updateUnreadBadges() {
+            const total = state.unreadTotal || 0;
+            const label = total > 99 ? '99+' : String(total);
+
+            ['chatBadgeHeader', 'chatBadgeMobile'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.textContent = label;
+                el.classList.toggle('hidden', total === 0);
+                el.classList.toggle('inline-flex', total > 0);
+            });
+
+            document.title = total > 0 ? `(${label}) ${BASE_TITLE}` : BASE_TITLE;
+        }
+
+        async function refreshUnreadCounts() {
+            if (!state.user) {
+                state.unreadTotal = 0;
+                state.unreadByChat = {};
+                updateUnreadBadges();
+                return;
+            }
+            const seq = ++state.unreadReqSeq;
+            const { total, byChat, error } = await fetchUnreadCounts(state.user.id);
+            if (error || seq !== state.unreadReqSeq) {
+                if (error) console.warn('Erro ao contar mensagens não lidas:', error.message);
+                return;
+            }
+            state.unreadTotal = total;
+            state.unreadByChat = byChat;
+            updateUnreadBadges();
+            if (!document.getElementById('modalChats').classList.contains('hidden')) {
+                renderChatList();
+            }
+        }
+
+        async function markActiveChatRead(chatId) {
+            if (!chatId || !state.user) return;
+            const { error } = await markChatAsRead(chatId);
+            if (error) {
+                console.warn('Não foi possível marcar mensagens como lidas:', error.message);
+                return;
+            }
+            await refreshUnreadCounts();
+        }
+
+        function teardownUnreadTracking() {
+            if (state.unsubscribeIncoming) {
+                state.unsubscribeIncoming();
+                state.unsubscribeIncoming = null;
+            }
+            state.trackedUserId = null;
+            state.unreadTotal = 0;
+            state.unreadByChat = {};
+            updateUnreadBadges();
+        }
+
+        async function setupUnreadTracking() {
+            if (!state.user) {
+                teardownUnreadTracking();
+                return;
+            }
+            if (state.trackedUserId !== state.user.id) {
+                if (state.unsubscribeIncoming) state.unsubscribeIncoming();
+                state.trackedUserId = state.user.id;
+                state.unsubscribeIncoming = subscribeToIncomingMessages(state.user.id, async (newMsg) => {
+                    const modalOpen = !document.getElementById('modalChats').classList.contains('hidden');
+                    const viewingThisChat = modalOpen && state.activeChat?.id === newMsg.chat_id && !document.hidden;
+
+                    if (viewingThisChat) {
+                        await markActiveChatRead(newMsg.chat_id);
+                    } else {
+                        await refreshUnreadCounts();
+                        if (modalOpen) {
+                            const { data } = await fetchMyChats(state.user.id);
+                            state.chats = data;
+                            renderChatList();
+                        }
+                    }
+                });
+            }
+            await refreshUnreadCounts();
         }
 
         // --- Autocomplete de Cidades (IBGE + Cache + Fallback) & Geolocalização ---
@@ -1155,7 +1251,7 @@
             suggestionsId,
             clearBtnId,
             locateBtnId,
-            stateInputId = null, // Se preenchido, separa cidade e UF nos dois campos
+            stateInputId = null,
             onSelect = null,
             onClear = null
         }) {
@@ -1360,9 +1456,12 @@
         function closeModal(id) {
             document.getElementById(id)?.classList.add('hidden');
             cityControllers.forEach((c) => c.close());
-            if (id === 'modalChats' && state.unsubscribeChat) {
-                state.unsubscribeChat();
-                state.unsubscribeChat = null;
+            if (id === 'modalChats') {
+                if (state.unsubscribeChat) {
+                    state.unsubscribeChat();
+                    state.unsubscribeChat = null;
+                }
+                state.activeChat = null;
             }
         }
 
@@ -1408,10 +1507,10 @@
             if (state.user) {
                 const name = state.user.profile?.display_name || state.user.user_metadata?.name || 'Perfil';
                 btnAuth.textContent = name.split(' ')[0];
-                btnChats.classList.remove('hidden');
+                btnChats.classList.add('md:inline-flex');
             } else {
                 btnAuth.textContent = 'Entrar';
-                btnChats.classList.add('hidden');
+                btnChats.classList.remove('md:inline-flex');
             }
         }
 
@@ -1685,7 +1784,10 @@
             }
             openModal('modalChats');
 
-            const { data, error } = await fetchMyChats(state.user.id);
+            const [{ data, error }] = await Promise.all([
+                fetchMyChats(state.user.id),
+                refreshUnreadCounts()
+            ]);
             if (error) {
                 showToast('Erro ao carregar conversas.');
                 return;
@@ -1708,13 +1810,20 @@
             listEl.innerHTML = state.chats.map((c) => {
                 const other = c.owner_id === state.user.id ? c.interested : c.owner;
                 const active = state.activeChat?.id === c.id;
+                const unreadCount = state.unreadByChat[c.id] || 0;
+                const unreadBadge = unreadCount > 0
+                    ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold leading-none inline-flex items-center justify-center shrink-0">${unreadCount > 99 ? '99+' : unreadCount}</span>`
+                    : '';
                 return `
                     <button type="button" data-chat-id="${escapeHtml(c.id)}" class="w-full text-left p-3.5 hover:bg-slate-50 transition ${active ? 'bg-slate-100' : ''}">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-semibold text-sm text-navy truncate">${escapeHtml(other?.display_name || 'Usuário')}</span>
-                            ${c.deal_closed ? `<span class="text-[10px] bg-emerald-100 text-emerald-700 font-semibold px-1.5 py-0.5 rounded">Fechado</span>` : ''}
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${unreadBadge}
+                                ${c.deal_closed ? `<span class="text-[10px] bg-emerald-100 text-emerald-700 font-semibold px-1.5 py-0.5 rounded">Fechado</span>` : ''}
+                            </div>
                         </div>
-                        <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(c.listing?.title || 'Anúncio')}</p>
+                        <p class="text-xs truncate mt-0.5 ${unreadCount > 0 ? 'font-semibold text-slate-800' : 'text-slate-500'}">${escapeHtml(c.listing?.title || 'Anúncio')}</p>
                     </button>
                 `;
             }).join('');
@@ -1746,9 +1855,15 @@
             `;
 
             document.getElementById('btnBackToChatList')?.addEventListener('click', () => {
+                if (state.unsubscribeChat) {
+                    state.unsubscribeChat();
+                    state.unsubscribeChat = null;
+                }
+                state.activeChat = null;
                 document.getElementById('chatListPanel').classList.remove('hidden');
                 threadPanel.classList.add('hidden');
                 threadPanel.classList.remove('flex');
+                renderChatList();
             });
 
             document.getElementById('btnOpenDealClose')?.addEventListener('click', () => {
@@ -1761,12 +1876,18 @@
 
             document.getElementById('chatForm').classList.remove('hidden');
 
+            if (state.unsubscribeChat) state.unsubscribeChat();
             const { data: msgs } = await fetchMessages(chat.id);
             const msgBox = document.getElementById('chatMessages');
             msgBox.innerHTML = '';
             msgs.forEach(appendMessageBubble);
 
-            if (state.unsubscribeChat) state.unsubscribeChat();
+            const hasUnread = msgs.some((m) => m.sender_id !== state.user.id && !m.read_at)
+                || (state.unreadByChat[chat.id] || 0) > 0;
+            if (hasUnread) {
+                markActiveChatRead(chat.id);
+            }
+
             state.unsubscribeChat = subscribeToChat(chat.id, (newMsg) => {
                 if (!document.querySelector(`[data-msg-id="${newMsg.id}"]`)) {
                     appendMessageBubble(newMsg);
@@ -1960,6 +2081,15 @@
                         ctrl.close();
                     }
                 });
+            });
+
+            document.addEventListener('visibilitychange', async () => {
+                if (document.hidden || !state.user) return;
+                await refreshUnreadCounts();
+                const modalOpen = !document.getElementById('modalChats').classList.contains('hidden');
+                if (modalOpen && state.activeChat && (state.unreadByChat[state.activeChat.id] || 0) > 0) {
+                    await markActiveChatRead(state.activeChat.id);
+                }
             });
 
             document.getElementById('btnLogo').addEventListener('click', () => {
@@ -2299,6 +2429,7 @@
             state.user = await getCurrentUser();
             updateAuthUI();
             await loadListings();
+            await setupUnreadTracking();
 
             // Carrega a lista de municípios do IBGE em segundo plano para digitação instantânea
             ensureBrazilianCitiesLoaded();
@@ -2306,6 +2437,7 @@
             onAuthStateChange(async () => {
                 state.user = await getCurrentUser();
                 updateAuthUI();
+                await setupUnreadTracking();
             });
         }
 
