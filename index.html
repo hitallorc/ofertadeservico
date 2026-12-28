@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0F2B46" />
-    <meta name="description" content="Quem precisa posta. Quem sabe resolve. Conectando quem precisa de um trabalho no prazo com quem oferece serviços com preço fechado." />
-    <title>ofertadeservico.com.br — Quem precisa posta. Quem sabe resolve.</title>
+    <meta name="description" content="Precisa de um serviço ou quer trabalhar? Fale direto com quem faz, sem taxa e sem burocracia." />
+    <title>ofertadeservico.com.br — Precisa de um serviço ou quer trabalhar?</title>
 
     <link rel="manifest" href="manifest.json" />
     <link rel="apple-touch-icon" href="assets/img/logo.png" />
@@ -33,7 +33,7 @@
 </head>
 <body class="bg-white text-slate-900 min-h-screen flex flex-col">
 
-    <!-- Banner discreto caso a anon key ainda não tenha sido colada em js/config.js -->
+    <!-- Banner discreto caso a anon key não esteja configurada em js/config.js -->
     <div id="demoBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm px-4 py-2 text-center">
         Modo de pré-visualização: cole sua chave pública (<code>anon</code>) em <code>js/config.js</code> para conectar ao seu banco Supabase ao vivo.
     </div>
@@ -53,9 +53,9 @@
             </button>
 
             <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
-                <button type="button" data-nav-filter="request" class="hover:text-navy transition">Buscar Pedidos</button>
-                <button type="button" data-nav-filter="offer" class="hover:text-navy transition">Buscar Ofertas</button>
-                <button type="button" id="btnHowItWorksNav" class="hover:text-navy transition">Como Funciona</button>
+                <button type="button" data-nav-filter="request" class="hover:text-navy transition">Achar Serviço</button>
+                <button type="button" data-nav-filter="offer" class="hover:text-navy transition">Contratar</button>
+                <button type="button" id="btnHowItWorksNav" class="hover:text-navy transition">Como funciona</button>
                 <button type="button" id="btnDonateNav" class="hover:text-navy transition">Apoiar</button>
             </nav>
 
@@ -73,7 +73,7 @@
                     Entrar
                 </button>
                 <button id="btnPublishHeader" type="button" class="hidden sm:inline-flex items-center bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
-                    Publicar Grátis
+                    Anunciar grátis
                 </button>
             </div>
         </div>
@@ -81,84 +81,122 @@
 
     <!-- Conteúdo Principal -->
     <main class="flex-1">
-        <!-- Hero + Barra de Busca + Ações rápidas (amplo e leve) -->
-        <section class="bg-gradient-to-b from-slate-50/80 to-white pt-7 pb-5 sm:pt-8 sm:pb-6 px-4 sm:px-6">
-            <div class="max-w-4xl mx-auto text-center">
-                <h1 class="text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-navy leading-[1.15]">
-                    <span class="font-normal">QUEM PRECISA</span> POSTA.<br />
-                    <span class="font-normal">QUEM SABE</span> RESOLVE.
-                </h1>
-                <p class="mt-2.5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
-                    O ponto de encontro entre quem precisa de um trabalho no prazo e quem oferece serviços com preço fechado.
-                </p>
+        <!-- Hero limpo + 2 Cartões + Busca + Categorias -->
+        <section class="bg-gradient-to-b from-slate-50/70 to-white pt-8 pb-6 sm:pt-10 sm:pb-8 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-3xl mx-auto">
+                    <h1 class="text-2xl sm:text-[2.15rem] font-bold tracking-tight text-navy leading-tight">
+                        Precisa de um serviço ou quer trabalhar?
+                    </h1>
+                    <p class="mt-2 text-sm sm:text-base text-slate-600">
+                        Fale direto com quem faz. Sem taxa e sem burocracia.
+                    </p>
+                </div>
 
-                <!-- Barra de busca com abas clarificadas -->
-                <form id="searchForm" class="mt-5 max-w-2xl mx-auto text-left">
-                    <div class="grid grid-cols-2 rounded-t-xl overflow-hidden border border-b-0 border-slate-200 bg-slate-100">
-                        <button type="button" data-tab="request" class="search-tab py-2 text-sm font-semibold text-center transition bg-white text-navy shadow-sm">
-                            Buscar Pedidos
-                        </button>
-                        <button type="button" data-tab="offer" class="search-tab py-2 text-sm font-semibold text-center transition text-slate-600 hover:text-navy">
-                            Buscar Ofertas
-                        </button>
+                <!-- Dois cartões principais claros e equilibrados -->
+                <div class="mt-7 max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-navy text-white rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="text-lg font-bold leading-snug">Quero contratar alguém</h2>
+                                <p class="mt-0.5 text-sm text-slate-200">Ex: pedreiro, pintor ou faxina</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" data-open-publish="request" class="bg-white hover:bg-slate-100 text-navy text-sm font-semibold px-4 py-2 rounded-lg transition">
+                                Publicar pedido
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex items-center bg-white border border-slate-200 rounded-b-xl p-1.5 shadow-sm">
-                        <input
-                            id="searchInput"
-                            type="text"
-                            placeholder="O que você precisa hoje? Ex: Jardinagem, Excel, Design..."
-                            class="flex-1 px-3 py-2 text-sm sm:text-base text-slate-800 placeholder:text-slate-400 focus:outline-none min-w-0"
-                        />
-                        <button type="submit" aria-label="Buscar" class="bg-navy hover:bg-navy-dark text-white rounded-lg p-2.5 sm:px-4 transition flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+
+                    <div class="bg-white text-navy border border-navy/80 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-3.5">
+                            <span class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                                <svg class="w-5 h-5 text-navy" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75a4.5 4.5 0 0 1-4.884 4.484c-1.076-.091-2.264.071-2.95.904l-7.152 8.684a2.548 2.548 0 1 1-3.586-3.586l8.684-7.152c.833-.686.995-1.874.904-2.95a4.5 4.5 0 0 1 6.336-4.486l-3.276 3.276a3.004 3.004 0 0 0 2.25 2.25l3.276-3.276c.256.565.398 1.192.398 1.852Z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <h2 class="text-lg font-bold leading-snug">Quero achar serviço</h2>
+                                <p class="mt-0.5 text-sm text-slate-600">Ex: ver clientes na minha cidade</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <button type="button" data-nav-filter="request" class="bg-white hover:bg-slate-50 border border-slate-300 text-navy text-sm font-semibold px-4 py-2 rounded-lg transition">
+                                Ver serviços
+                            </button>
+                            <button type="button" data-open-publish="offer" class="text-xs sm:text-sm font-semibold text-navy hover:underline">
+                                Anunciar meu serviço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de busca única com cidade integrada -->
+                <form id="searchForm" class="mt-6 max-w-4xl mx-auto">
+                    <div class="flex flex-col sm:flex-row sm:items-center bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm gap-1 sm:gap-0">
+                        <div class="flex-1 flex items-center px-3 py-1.5 min-w-0">
+                            <input
+                                id="searchInput"
+                                type="text"
+                                placeholder="O que você procura? Ex: pedreiro, eletricista..."
+                                class="w-full text-sm sm:text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none min-w-0"
+                            />
+                        </div>
+                        <div class="hidden sm:block w-px h-7 bg-slate-200 shrink-0"></div>
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 border-t sm:border-t-0 border-slate-100 sm:w-56 shrink-0">
+                            <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                            </svg>
+                            <input
+                                id="searchCityInput"
+                                type="text"
+                                placeholder="Cidade (ex: Minaçu - GO)"
+                                class="w-full text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none min-w-0"
+                            />
+                        </div>
+                        <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2 shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                             </svg>
-                        </button>
-                    </div>
-
-                    <!-- Filtros rápidos -->
-                    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                        <select id="filterCategory" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-navy">
-                            <option value="">Todas as categorias</option>
-                        </select>
-                        <select id="filterModality" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-navy">
-                            <option value="">Remoto ou presencial</option>
-                            <option value="remoto">Remoto</option>
-                            <option value="presencial">Presencial</option>
-                            <option value="hibrido">Híbrido</option>
-                        </select>
-                        <input id="filterCity" type="text" placeholder="Cidade (opcional)" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 w-36 focus:outline-none focus:border-navy" />
-                        <button id="btnShowAll" type="button" class="text-navy font-semibold hover:underline ml-auto">
-                            Ver todos
+                            Buscar
                         </button>
                     </div>
                 </form>
 
-                <!-- Botões limpos de ação (sem comprimir a vitrine) -->
-                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-                    <button type="button" data-open-publish="request" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
-                        </svg>
-                        Publicar minha necessidade
-                    </button>
-                    <button type="button" data-open-publish="offer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy border-2 border-navy text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
-                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                        </svg>
-                        Anunciar meu serviço
-                    </button>
-                </div>
+                <!-- Faixa horizontal com 8 categorias visuais -->
+                <div id="categoryStrip" class="mt-5 max-w-4xl mx-auto grid grid-cols-4 sm:grid-cols-8 gap-2.5 sm:gap-3"></div>
             </div>
         </section>
 
-        <!-- Vitrine de Serviços e Tarefas -->
-        <section id="listingsSection" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-8">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <h2 id="listingsTitle" class="text-xl sm:text-2xl font-bold text-slate-900">
-                    Serviços e Tarefas Recentes
-                </h2>
-                <span id="listingsCount" class="text-xs sm:text-sm text-slate-500"></span>
+        <!-- Vitrine de Serviços e Pedidos -->
+        <section id="listingsSection" class="max-w-6xl mx-auto px-4 sm:px-6 pt-3 pb-10">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                <div>
+                    <h2 id="listingsTitle" class="text-xl sm:text-2xl font-bold text-navy">
+                        Serviços e pedidos perto de você
+                    </h2>
+                    <p id="listingsSubtitle" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
+                </div>
+
+                <!-- Filtros simples em pílula -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" data-pill-filter="all" class="pill-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-navy text-white">
+                        Todos
+                    </button>
+                    <button type="button" data-pill-filter="request" class="pill-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white border border-slate-300 text-slate-700 hover:border-navy">
+                        Clientes procurando
+                    </button>
+                    <button type="button" data-pill-filter="offer" class="pill-filter px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition bg-white border border-slate-300 text-slate-700 hover:border-navy">
+                        Profissionais
+                    </button>
+                </div>
             </div>
 
             <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
@@ -170,58 +208,12 @@
             </div>
 
             <div id="listingsEmpty" class="hidden text-center py-12 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-2xl">
-                <p class="text-base font-semibold text-slate-700">Nenhum anúncio encontrado para essa busca.</p>
-                <p class="text-sm text-slate-500 mt-1">Que tal publicar agora e ser o primeiro da sua região?</p>
+                <p class="text-base font-semibold text-slate-800">Nenhum anúncio encontrado para essa busca.</p>
+                <p class="text-sm text-slate-500 mt-1">Que tal ser o primeiro a publicar na sua cidade?</p>
                 <div class="mt-4 flex justify-center gap-3 flex-wrap">
-                    <button type="button" data-open-publish="request" class="bg-navy text-white text-sm font-semibold px-4 py-2 rounded-lg">Publicar necessidade</button>
-                    <button type="button" data-open-publish="offer" class="bg-white border border-navy text-navy text-sm font-semibold px-4 py-2 rounded-lg">Anunciar serviço</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Dois cards principais de ação (com todo o respiro original) -->
-        <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-10">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 text-left">
-                <div class="bg-navy text-white rounded-2xl p-6 shadow-md flex flex-col justify-between gap-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-bold">Quero contratar alguém</h2>
-                            <p class="mt-1 text-sm text-slate-200 leading-relaxed">
-                                Diga o que você precisa, o prazo e quanto quer pagar. Profissionais mandam propostas.
-                            </p>
-                        </div>
-                    </div>
-                    <div>
-                        <button type="button" data-open-publish="request" class="bg-white hover:bg-slate-100 text-navy text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-                            Publicar minha necessidade
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-white text-navy border-2 border-navy rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                            </svg>
-                        </div>
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-bold">Quero trabalhar e ganhar</h2>
-                            <p class="mt-1 text-sm text-slate-600 leading-relaxed">
-                                Anuncie um serviço pronto com preço fixo (ex: Jardinagem completa por R$ 100).
-                            </p>
-                        </div>
-                    </div>
-                    <div>
-                        <button type="button" data-open-publish="offer" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-                            Anunciar meu serviço
-                        </button>
-                    </div>
+                    <button type="button" data-open-publish="request" class="bg-navy text-white text-sm font-semibold px-4 py-2 rounded-lg">Publicar pedido</button>
+                    <button type="button" data-open-publish="offer" class="bg-white border border-navy text-navy text-sm font-semibold px-4 py-2 rounded-lg">Anunciar meu serviço</button>
+                    <button id="btnClearFiltersEmpty" type="button" class="text-sm font-semibold text-slate-600 hover:text-navy underline px-2 py-2">Limpar filtros</button>
                 </div>
             </div>
         </section>
@@ -233,7 +225,7 @@
             <div class="max-w-xl">
                 <p class="text-sm font-semibold text-navy">Feito pela comunidade, gratuito para trabalhar.</p>
                 <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
-                    Não cobramos comissão sobre o seu serviço. Se a plataforma ajudou você a fechar um negócio ou economizar tempo, considere fazer uma contribuição voluntária para manter os servidores no ar e o projeto vivo.
+                    Não cobramos comissão sobre o seu serviço. Se a plataforma ajudou você a fechar um trabalho ou economizar tempo, considere fazer uma contribuição voluntária para manter o site no ar.
                 </p>
             </div>
             <div class="flex items-center gap-3 shrink-0">
@@ -261,7 +253,7 @@
             </svg>
             Buscar
         </button>
-        <button type="button" data-mobile-nav="publish" class="flex flex-col items-center justify-center -mt-4">
+        <button type="button" data-mobile-nav="publish" aria-label="Anunciar grátis" class="flex flex-col items-center justify-center -mt-4">
             <span class="w-12 h-12 rounded-full bg-navy text-white shadow-lg flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -289,10 +281,10 @@
         <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 relative">
             <button type="button" data-close-modal="modalAuth" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
             <h3 class="text-xl font-bold text-navy">Entrar com segurança</h3>
-            <p class="text-sm text-slate-600 mt-1">Não guardamos senhas. Use uma das suas contas seguras para continuar.</p>
+            <p class="text-sm text-slate-600 mt-1">Você não precisa criar senha nova. Entre com uma conta que já usa no celular.</p>
             <div class="mt-5 flex flex-col gap-3">
-                <button type="button" data-oauth="google" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 px-4 text-sm font-semibold text-slate-800 transition">
-                    <span class="w-5 h-5 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">G</span>
+                <button type="button" data-oauth="google" class="w-full flex items-center justify-center gap-2.5 bg-navy hover:bg-navy-dark text-white rounded-xl py-3 px-4 text-sm font-semibold transition shadow-sm">
+                    <span class="w-5 h-5 rounded-full bg-white text-navy text-xs font-bold flex items-center justify-center">G</span>
                     Continuar com Google
                 </button>
                 <button type="button" data-oauth="azure" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 px-4 text-sm font-semibold text-slate-800 transition">
@@ -301,94 +293,101 @@
                 </button>
                 <button type="button" data-oauth="facebook" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 px-4 text-sm font-semibold text-slate-800 transition">
                     <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">f</span>
-                    Continuar com Meta
+                    Continuar com Facebook (Meta)
                 </button>
             </div>
             <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">
-                Usamos apenas seu nome público e foto do perfil para identificar você nas negociações.
+                Mostramos apenas seu nome e foto do perfil para identificar você nas conversas.
             </p>
         </div>
     </div>
 
-    <!-- Modal Publicar Anúncio / Pedido -->
+    <!-- Modal Publicar Pedido ou Serviço (sem jargões) -->
     <div id="modalPublish" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 relative">
             <button type="button" data-close-modal="modalPublish" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
-            <h3 class="text-xl font-bold text-navy">Publicar gratuitamente</h3>
+            <h3 class="text-xl font-bold text-navy">Anunciar grátis</h3>
 
             <form id="publishForm" class="mt-4 space-y-4">
                 <div class="grid grid-cols-2 gap-2">
                     <label class="cursor-pointer">
                         <input type="radio" name="pubType" value="request" class="sr-only peer" checked />
-                        <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white text-sm font-semibold transition">
-                            Busca Profissional
+                        <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white text-xs sm:text-sm font-semibold transition">
+                            Preciso de um serviço
                         </div>
                     </label>
                     <label class="cursor-pointer">
                         <input type="radio" name="pubType" value="offer" class="sr-only peer" />
-                        <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy peer-checked:text-navy peer-checked:bg-slate-50 text-sm font-semibold transition">
-                            Oferta de Serviço
+                        <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy peer-checked:text-navy peer-checked:bg-slate-50 text-xs sm:text-sm font-semibold transition">
+                            Quero oferecer serviço
                         </div>
                     </label>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Título *</label>
-                    <input id="pubTitle" type="text" required maxlength="100" placeholder="Ex: Jardinagem Completa ou Criação de Planilha Excel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">O que é o serviço? *</label>
+                    <input id="pubTitle" type="text" required maxlength="100" placeholder="Ex: Levantar muro, pintar quarto, trocar chuveiro..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Tipo de serviço *</label>
+                    <select id="pubCategory" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></select>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Categoria *</label>
-                        <select id="pubCategory" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></select>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Como prefere combinar o valor? *</label>
+                        <select id="pubPriceMode" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy">
+                            <option value="a_combinar">A combinar / orçamento</option>
+                            <option value="diaria">Por diária</option>
+                            <option value="m2">Por metro quadrado (m²)</option>
+                            <option value="fechado">Preço fechado</option>
+                            <option value="ate">Pago até (valor máximo)</option>
+                            <option value="visita">Valor da visita / orçamento</option>
+                        </select>
                     </div>
-                    <div>
-                        <label id="pubPriceLabel" class="block text-xs font-semibold text-slate-700 mb-1">Orçamento estimado (R$)</label>
-                        <input id="pubPrice" type="number" step="0.01" min="0" placeholder="150.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    <div id="pubPriceWrap" class="hidden">
+                        <label id="pubPriceLabel" class="block text-xs font-semibold text-slate-700 mb-1">Valor (R$)</label>
+                        <input id="pubPrice" type="number" step="0.01" min="0" placeholder="Ex: 200.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição detalhada *</label>
-                    <textarea id="pubDescription" required rows="3" placeholder="Explique o que está incluso ou o que você precisa..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Explique melhor o serviço *</label>
+                    <textarea id="pubDescription" required rows="3" placeholder="Tamanho aproximado, se o material já está comprado, ou o que você faz..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Modalidade *</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Onde vai ser feito? *</label>
                         <select id="pubModality" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy">
-                            <option value="remoto">Remoto (online)</option>
-                            <option value="presencial">Presencial</option>
-                            <option value="hibrido">Híbrido</option>
+                            <option value="presencial">Na cidade (presencial)</option>
+                            <option value="remoto">Pela internet (a distância)</option>
+                            <option value="hibrido">Presencial e internet</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Prazo / Disponibilidade</label>
-                        <input id="pubDeadline" type="text" placeholder="Ex: Disponível hoje ou Prazo: 2 dias" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Quando pode fazer / prazo</label>
+                        <input id="pubDeadline" type="text" placeholder="Ex: Disponível hoje, para sábado..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                     </div>
                 </div>
 
-                <div id="pubLocationFields" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <div class="col-span-2">
+                <div id="pubLocationFields" class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+                    <div class="col-span-2 sm:col-span-3">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
-                        <input id="pubCity" type="text" placeholder="Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <input id="pubCity" type="text" placeholder="Ex: Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">UF</label>
+                    <div class="col-span-1 sm:col-span-1">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
                         <input id="pubState" type="text" maxlength="2" placeholder="GO" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:border-navy" />
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Raio (km)</label>
-                        <input id="pubRadius" type="number" min="1" placeholder="20" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    <div class="col-span-1 sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Bairro (opcional)</label>
+                        <input id="pubNeighborhood" type="text" placeholder="Centro" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Palavras-chave / Tags (separadas por vírgula)</label>
-                    <input id="pubTags" type="text" placeholder="Ex: excel, financeiro, dashboard" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
-                </div>
-
-                <button id="btnSubmitPublish" type="submit" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">
+                <button id="btnSubmitPublish" type="submit" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-3 rounded-xl transition">
                     Publicar agora
                 </button>
             </form>
@@ -422,7 +421,7 @@
                     </div>
                     <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
                     <form id="chatForm" class="hidden p-3 bg-white border-t border-slate-200 flex items-center gap-2">
-                        <input id="chatInput" type="text" required placeholder="Escreva sua mensagem (pode combinar telefone/WhatsApp)..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <input id="chatInput" type="text" required placeholder="Escreva sua mensagem (pode combinar WhatsApp)..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                         <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2 rounded-xl transition">Enviar</button>
                     </form>
                 </div>
@@ -436,15 +435,15 @@
             <button type="button" data-close-modal="modalDealClose" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
 
             <div id="dealFormView">
-                <h3 class="text-xl font-bold text-navy">Confirmar negócio fechado</h3>
-                <p class="text-sm text-slate-600 mt-1">Registre o resultado para fortalecer a reputação da comunidade.</p>
+                <h3 class="text-xl font-bold text-navy">Confirmar serviço fechado</h3>
+                <p class="text-sm text-slate-600 mt-1">Sua avaliação ajuda outras pessoas a contratarem com segurança.</p>
                 <form id="dealCloseForm" class="mt-4 space-y-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Valor final combinado (R$)</label>
-                        <input id="dealFinalPrice" type="number" step="0.01" min="0" placeholder="Ex: 120.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Valor final combinado (R$, opcional)</label>
+                        <input id="dealFinalPrice" type="number" step="0.01" min="0" placeholder="Ex: 200.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sua avaliação (1 a 5 estrelas)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sua nota (1 a 5 estrelas)</label>
                         <div id="starSelector" class="flex gap-2 text-2xl cursor-pointer">
                             <button type="button" data-star="1" class="text-amber-400">★</button>
                             <button type="button" data-star="2" class="text-amber-400">★</button>
@@ -455,7 +454,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Comentário (opcional)</label>
-                        <textarea id="dealComment" rows="2" placeholder="Como foi o atendimento ou o serviço?" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
+                        <textarea id="dealComment" rows="2" placeholder="Como foi o serviço ou o atendimento?" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
                     </div>
                     <button type="submit" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">
                         Confirmar e avaliar
@@ -468,7 +467,7 @@
                 <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl">✓</div>
                 <h3 class="text-xl font-bold text-navy mt-3">Que ótimo que deu certo!</h3>
                 <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                    A plataforma é <strong>100% gratuita</strong> e não cobra nenhuma taxa sobre o seu trabalho. Se este negócio fez diferença para você, qualquer contribuição via Pix ajuda a manter os servidores no ar e o site vivo para todos.
+                    A plataforma é <strong>gratuita</strong> e não cobra taxa sobre o seu trabalho. Se ela ajudou você hoje, qualquer contribuição via Pix ajuda a manter o site no ar para todos.
                 </p>
                 <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3">
                     <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Chave Pix</p>
@@ -490,7 +489,7 @@
             <button type="button" data-close-modal="modalDonate" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
             <h3 class="text-xl font-bold text-navy">Apoie o Oferta de Serviço</h3>
             <p class="text-sm text-slate-600 mt-2 leading-relaxed">
-                Construímos este espaço para que ninguém precise pagar comissão ou mensalidade para oferecer ou contratar um bom trabalho. Ele permanece no ar graças à colaboração voluntária de quem acredita no projeto.
+                Criamos este espaço para que ninguém precise pagar comissão ou mensalidade para trabalhar ou contratar. Ele continua no ar graças à ajuda voluntária de quem apoia a ideia.
             </p>
             <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
                 <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Chave Pix</p>
@@ -499,7 +498,7 @@
                     Copiar chave Pix
                 </button>
             </div>
-            <p class="text-xs text-slate-500 mt-3">Qualquer valor — mesmo simbólico — faz enorme diferença. Obrigado por fazer parte!</p>
+            <p class="text-xs text-slate-500 mt-3">Qualquer valor — mesmo simbólico — faz muita diferença. Obrigado!</p>
         </div>
     </div>
 
@@ -514,16 +513,16 @@
 
             <form id="profileForm" class="mt-4 space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nome público</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nome que aparece nos anúncios</label>
                     <input id="profName" type="text" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                 </div>
                 <div class="grid grid-cols-3 gap-2">
                     <div class="col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
-                        <input id="profCity" type="text" placeholder="Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <input id="profCity" type="text" placeholder="Ex: Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">UF</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
                         <input id="profState" type="text" maxlength="2" placeholder="GO" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:border-navy" />
                     </div>
                 </div>
@@ -532,8 +531,8 @@
                     <input id="profNeighborhood" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sobre você</label>
-                    <textarea id="profBio" rows="2" placeholder="Conte rapidamente o que você faz ou procura..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Fale um pouco sobre você</label>
+                    <textarea id="profBio" rows="2" placeholder="Ex: Pedreiro há 12 anos, faço reboco, piso e reformas..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
                 </div>
                 <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
                     Salvar perfil
@@ -547,15 +546,15 @@
         </div>
     </div>
 
-    <!-- Modal Como Funciona -->
+    <!-- Modal Como funciona -->
     <div id="modalHowItWorks" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
             <button type="button" data-close-modal="modalHowItWorks" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
             <h3 class="text-xl font-bold text-navy">Como funciona</h3>
             <ol class="mt-4 space-y-3 text-sm text-slate-700 list-decimal pl-5">
-                <li><strong>Publique em 1 minuto:</strong> poste uma <em>Busca Profissional</em> (o que precisa) ou uma <em>Oferta de Serviço</em> (preço fechado).</li>
-                <li><strong>Negocie direto no chat:</strong> combine prazos, detalhes e, se preferir, troque telefone ou WhatsApp sem taxas nem intermediários.</li>
-                <li><strong>Feche e avalie:</strong> ao concluir, marque como negócio fechado para gerar reputação real para ambos os lados.</li>
+                <li><strong>Publique em menos de 1 minuto:</strong> diga o que precisa (ex: levantar um muro) ou o serviço que você faz.</li>
+                <li><strong>Combine direto no chat:</strong> acerte orçamento, diária, data e, se quiser, troque WhatsApp. Sem taxa nem comissão.</li>
+                <li><strong>Feche e avalie:</strong> quando terminar o serviço, confirme no chat e deixe sua nota para ajudar a comunidade.</li>
             </ol>
         </div>
     </div>
@@ -584,9 +583,9 @@
         <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 relative text-sm text-slate-700 space-y-3">
             <button type="button" data-close-modal="modalPrivacy" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
             <h3 class="text-xl font-bold text-navy">Privacidade e Termos de Uso</h3>
-            <p><strong>1. Dados pessoais:</strong> o login é feito exclusivamente via provedores externos (Google, Microsoft ou Meta). Não armazenamos senhas. Salvamos apenas nome público, foto de perfil e localização opcional informada por você.</p>
-            <p><strong>2. Negociações:</strong> o ofertadeservico.com.br apenas aproxima interessados e não intermedia pagamentos nem garante a execução dos serviços combinados diretamente entre as partes.</p>
-            <p><strong>3. Inteligência da plataforma:</strong> termos pesquisados e estatísticas de anúncios são registrados de forma agregada para melhorar a busca e identificar demandas não atendidas por região.</p>
+            <p><strong>1. Dados pessoais:</strong> o login é feito via Google, Microsoft ou Facebook (Meta). Não guardamos senhas. Salvamos apenas nome público, foto do perfil e cidade opcional.</p>
+            <p><strong>2. Negociações:</strong> o ofertadeservico.com.br apenas aproxima clientes e profissionais e não intermedia pagamentos nem garante a execução dos serviços combinados diretamente entre as partes.</p>
+            <p><strong>3. Estatísticas da busca:</strong> termos pesquisados são registrados de forma agregada para melhorar a busca e identificar o que falta em cada cidade.</p>
             <p><strong>4. Contato:</strong> dúvidas ou pedidos de exclusão de conta podem ser enviados para o e-mail de suporte exibido na tela de login.</p>
         </div>
     </div>
@@ -596,7 +595,7 @@
 
     <!-- Lógica da Aplicação -->
     <script type="module">
-        import { CATEGORIES, DONATION_CONFIG, isSupabaseConfigured } from './js/config.js';
+        import { DONATION_CONFIG, isSupabaseConfigured } from './js/config.js';
         import { signInWithProvider, signOut, getCurrentUser, updateProfile, onAuthStateChange } from './js/auth.js';
         import {
             fetchListings, fetchMyListings, createListing, updateListingStatus,
@@ -609,9 +608,79 @@
 
         const INITIAL_VISIBLE_COUNT = 6;
 
+        // 8 atalhos visuais com ícones SVG limpos (fáceis de bater o olho no celular)
+        const QUICK_CATEGORIES = [
+            {
+                id: 'pedreiro',
+                label: 'Pedreiro',
+                terms: ['pedreiro', 'obra', 'reforma', 'muro', 'reboco', 'porcelanato', 'alvenaria'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.33h18M3 14.66h18M9 4v5.33M15 9.33v5.33M9 14.66V20"/></svg>`
+            },
+            {
+                id: 'pintor',
+                label: 'Pintor',
+                terms: ['pintor', 'pintura', 'parede', 'tinta', 'massa corrida'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="4" y="3.5" width="13" height="5.5" rx="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 6.25h2a1.5 1.5 0 0 1 1.5 1.5v1.5a1.5 1.5 0 0 1-1.5 1.5h-6.5a1.5 1.5 0 0 0-1.5 1.5v2"/><rect x="9.5" y="14.25" width="3" height="6.25" rx="1"/></svg>`
+            },
+            {
+                id: 'eletricista',
+                label: 'Eletricista',
+                terms: ['eletricista', 'eletrica', 'tomada', 'chuveiro', 'disjuntor', 'fiacao'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2.5 5 13h6l-1 8.5L19 11h-6l0-8.5Z"/></svg>`
+            },
+            {
+                id: 'encanador',
+                label: 'Encanador',
+                terms: ['encanador', 'hidraulica', 'vazamento', 'pia', 'registro', 'descarga', 'caixa'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75a4.5 4.5 0 0 1-4.884 4.484c-1.076-.091-2.264.071-2.95.904l-7.152 8.684a2.548 2.548 0 1 1-3.586-3.586l8.684-7.152c.833-.686.995-1.874.904-2.95a4.5 4.5 0 0 1 6.336-4.486l-3.276 3.276a3.004 3.004 0 0 0 2.25 2.25l3.276-3.276c.256.565.398 1.192.398 1.852Z"/></svg>`
+            },
+            {
+                id: 'jardinagem',
+                label: 'Jardinagem',
+                terms: ['jardinagem', 'jardim', 'grama', 'poda', 'rocada', 'lote', 'mato'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19c4-1 10-3 13-10 1.2-2.8 1.5-5 1.5-5S14 4.5 10.5 6.5C5.5 9.5 4.5 14 5 19Zm0 0 6-6"/></svg>`
+            },
+            {
+                id: 'faxina',
+                label: 'Faxina',
+                terms: ['faxina', 'diarista', 'limpeza', 'domestica', 'passadeira'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.5 4 11 11.5M9.5 10l4.5 4.5-3.5 6L5 15l4.5-5Zm-2.5 7 3.5-2"/></svg>`
+            },
+            {
+                id: 'frete',
+                label: 'Frete',
+                terms: ['frete', 'carreto', 'mudanca', 'transporte', 'caminhonete'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6.5h11v10H3v-10Zm11 3h3.5l3 3.5v3.5H14v-7ZM7 19a1.75 1.75 0 1 0 0-3.5A1.75 1.75 0 0 0 7 19Zm10.5 0a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5Z"/></svg>`
+            },
+            {
+                id: 'montador',
+                label: 'Montador',
+                terms: ['montador', 'moveis', 'prateleira', 'cortina', 'guarda-roupa', 'marido de aluguel'],
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m14.5 6.5 3 3-9.5 9.5a2.12 2.12 0 1 1-3-3l9.5-9.5Zm-2-2 2.5-2 5 5-2 2.5-5.5-5.5Z"/></svg>`
+            }
+        ];
+
+        const PUBLISH_CATEGORIES = [
+            'Pedreiro e Obras',
+            'Pintor',
+            'Eletricista',
+            'Encanador / Hidráulica',
+            'Jardinagem e Roçada',
+            'Faxina e Diarista',
+            'Frete e Mudanças',
+            'Montador de Móveis',
+            'Tecnologia e Excel',
+            'Design e Marketing',
+            'Aulas e Consultoria',
+            'Eventos e Fotografia',
+            'Saúde e Bem-Estar',
+            'Outros serviços'
+        ];
+
         const state = {
             user: null,
             activeTab: 'all', // 'all' | 'request' | 'offer'
+            activeCategoryId: null,
             listings: [],
             showAllListings: false,
             activeListing: null,
@@ -643,8 +712,40 @@
         }
 
         function formatCurrency(val) {
-            if (val === null || val === undefined || val === '') return 'A combinar';
-            return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            if (val === null || val === undefined || val === '') return 'A combinar / orçamento';
+            const num = Number(val);
+            const hasCents = Math.round(num * 100) % 100 !== 0;
+            return num.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: hasCents ? 2 : 0,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatListingPrice(item) {
+            if (item.price_display) return item.price_display;
+            if (item.price === null || item.price === undefined || item.price === '') {
+                return 'A combinar / orçamento';
+            }
+            const money = formatCurrency(item.price);
+            const d = (item.deadline_text || '').toLowerCase();
+            if (d.startsWith('diária') || d.startsWith('diaria')) return `Diária ${money}`;
+            if (d.startsWith('por m²') || d.startsWith('por m2')) return `${money} / m²`;
+            if (d.startsWith('pago até') || d.startsWith('pago ate')) return `Pago até ${money}`;
+            if (d.startsWith('visita')) return `Visita ${money}`;
+            return item.type === 'offer' ? `A partir de ${money}` : `Orçamento: ${money}`;
+        }
+
+        function parseCityStateInput(raw) {
+            const text = (raw || '').trim();
+            if (!text) return { city: '', state: '' };
+            if (/^[a-zA-Z]{2}$/.test(text)) return { city: '', state: text.toUpperCase() };
+            const match = text.match(/^(.+?)\s*[-/,]\s*([a-zA-Z]{2})$/);
+            if (match) {
+                return { city: match[1].trim(), state: match[2].toUpperCase() };
+            }
+            return { city: text, state: '' };
         }
 
         function showToast(msg) {
@@ -668,22 +769,38 @@
         }
 
         function populateCategories() {
-            const filterSel = document.getElementById('filterCategory');
             const pubSel = document.getElementById('pubCategory');
-            CATEGORIES.forEach((cat) => {
-                filterSel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`);
-                pubSel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`);
-            });
+            pubSel.innerHTML = PUBLISH_CATEGORIES
+                .map((cat) => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`)
+                .join('');
         }
 
-        function setActiveTab(tab) {
+        function renderQuickCategories() {
+            const strip = document.getElementById('categoryStrip');
+            strip.innerHTML = QUICK_CATEGORIES.map((cat) => {
+                const isActive = state.activeCategoryId === cat.id;
+                const cls = isActive
+                    ? 'bg-navy text-white border-navy shadow-sm'
+                    : 'bg-white text-navy border-slate-200 hover:border-navy/50 hover:bg-slate-50';
+                return `
+                    <button type="button" data-quick-cat="${cat.id}" class="flex flex-col items-center justify-center gap-1.5 rounded-xl border py-3 px-2 transition ${cls}">
+                        ${cat.icon}
+                        <span class="text-[11px] sm:text-xs font-medium leading-none">${escapeHtml(cat.label)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function setActivePill(tab) {
             state.activeTab = tab;
-            document.querySelectorAll('.search-tab').forEach((btn) => {
-                const isActive = btn.dataset.tab === tab;
-                btn.classList.toggle('bg-white', isActive);
-                btn.classList.toggle('text-navy', isActive);
-                btn.classList.toggle('shadow-sm', isActive);
-                btn.classList.toggle('text-slate-600', !isActive);
+            document.querySelectorAll('.pill-filter').forEach((btn) => {
+                const isActive = btn.dataset.pillFilter === tab;
+                btn.classList.toggle('bg-navy', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('bg-white', !isActive);
+                btn.classList.toggle('border', !isActive);
+                btn.classList.toggle('border-slate-300', !isActive);
+                btn.classList.toggle('text-slate-700', !isActive);
             });
         }
 
@@ -700,29 +817,43 @@
             }
         }
 
+        function getInitials(name) {
+            const parts = String(name || 'U').trim().split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[1][0]).toUpperCase();
+            }
+            return (parts[0] || 'U').slice(0, 2).toUpperCase();
+        }
+
         function renderAvatar(profile) {
             const name = profile?.display_name || 'Usuário';
             const url = safeUrl(profile?.avatar_url);
             if (url) {
-                return `<img src="${escapeHtml(url)}" alt="${escapeHtml(name)}" class="w-6 h-6 rounded-full object-cover border border-slate-200" />`;
+                return `<img src="${escapeHtml(url)}" alt="${escapeHtml(name)}" class="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0" />`;
             }
-            const initial = escapeHtml(name.trim().charAt(0).toUpperCase() || 'U');
-            return `<span class="w-6 h-6 rounded-full bg-navy/10 text-navy text-[11px] font-bold flex items-center justify-center">${initial}</span>`;
+            return `<span class="w-7 h-7 rounded-full bg-slate-100 text-navy text-[11px] font-bold flex items-center justify-center shrink-0">${escapeHtml(getInitials(name))}</span>`;
+        }
+
+        function formatCardLocation(item) {
+            if (item.modality === 'remoto') return 'Pela internet (remoto)';
+            const cityState = [item.city, item.state].filter(Boolean).join(' - ');
+            const parts = [cityState, item.neighborhood].filter(Boolean);
+            return parts.length ? parts.join(' · ') : 'Atendimento presencial';
         }
 
         function renderListings(items, { totalCount = items.length, isCapped = false } = {}) {
             const grid = document.getElementById('listingsGrid');
             const empty = document.getElementById('listingsEmpty');
-            const count = document.getElementById('listingsCount');
+            const subtitle = document.getElementById('listingsSubtitle');
             const moreWrap = document.getElementById('listingsMoreWrap');
             const moreBtn = document.getElementById('btnShowMoreListings');
 
             if (totalCount === 0) {
-                count.textContent = '';
+                subtitle.textContent = '';
             } else if (isCapped) {
-                count.textContent = `Mostrando ${items.length} de ${totalCount} resultados`;
+                subtitle.textContent = `Mostrando ${items.length} de ${totalCount} anúncios`;
             } else {
-                count.textContent = `${totalCount} resultado${totalCount === 1 ? '' : 's'}`;
+                subtitle.textContent = `${totalCount} anúncio${totalCount === 1 ? '' : 's'} encontrado${totalCount === 1 ? '' : 's'}`;
             }
 
             if (!items.length) {
@@ -736,29 +867,38 @@
             grid.innerHTML = items.map((item) => {
                 const isOffer = item.type === 'offer';
                 const badgeClass = isOffer ? 'badge-offer' : 'badge-request';
-                const badgeText = isOffer ? 'Oferta de Serviço' : 'Busca Profissional';
-                const pricePrefix = isOffer ? 'Por' : 'Orçamento:';
-                const loc = item.modality === 'remoto'
-                    ? 'Remoto'
-                    : [item.city, item.state].filter(Boolean).join(' - ') || 'Presencial';
-                const rating = item.profiles?.rating_count > 0
-                    ? `<span class="text-amber-500">★</span> <strong class="text-slate-800">${Number(item.profiles.rating_avg).toFixed(1)}</strong> <span class="text-slate-500">(${Number(item.profiles.rating_count)} avaliações)</span>`
-                    : `<span class="text-slate-400">Novo na plataforma</span>`;
+                const badgeText = isOffer ? 'Profissional' : 'Cliente procura';
+                const actionLabel = isOffer ? 'Chamar no chat' : 'Ver e chamar';
+                const ratingHtml = item.profiles?.rating_count > 0
+                    ? `<span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 shrink-0"><span class="text-amber-500">★</span>${Number(item.profiles.rating_avg).toFixed(1)}</span>`
+                    : '';
 
                 return `
                     <article data-listing-id="${escapeHtml(item.id)}" class="listing-card bg-white border border-slate-200 hover:border-navy/40 hover:shadow-md rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer transition">
                         <div>
-                            <h3 class="font-bold text-slate-900 text-base line-clamp-1">${escapeHtml(item.title)}</h3>
-                            <p class="text-sm text-slate-700 mt-1">${pricePrefix} <strong class="text-navy">${escapeHtml(formatCurrency(item.price))}</strong></p>
-                            <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.deadline_text || loc)} · ${escapeHtml(loc)}</p>
-                            <p class="text-xs mt-1.5">${rating}</p>
-                        </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                            <span class="${badgeClass} text-[11px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap">${badgeText}</span>
-                            <div class="flex items-center gap-1.5 min-w-0">
-                                ${renderAvatar(item.profiles)}
-                                <span class="text-xs font-medium text-slate-700 truncate">${escapeHtml(item.profiles?.display_name || 'Usuário')}</span>
+                            <span class="${badgeClass} inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${badgeText}</span>
+                            <h3 class="font-bold text-slate-900 text-base sm:text-[17px] mt-3 leading-snug line-clamp-2">${escapeHtml(item.title)}</h3>
+                            <p class="text-sm font-medium text-slate-700 mt-1">${escapeHtml(formatListingPrice(item))}</p>
+                            <div class="mt-2 flex items-center justify-between gap-2 text-xs text-slate-500">
+                                <span class="inline-flex items-center gap-1 min-w-0 truncate">
+                                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                    </svg>
+                                    <span class="truncate">${escapeHtml(formatCardLocation(item))}</span>
+                                </span>
+                                ${ratingHtml}
                             </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="pt-3 border-t border-slate-100 flex items-center gap-2 min-w-0">
+                                ${renderAvatar(item.profiles)}
+                                <span class="text-xs sm:text-sm font-medium text-slate-700 truncate">${escapeHtml(item.profiles?.display_name || 'Usuário')}</span>
+                            </div>
+                            <button type="button" class="w-full bg-slate-100 hover:bg-navy text-navy hover:text-white text-xs sm:text-sm font-semibold py-2 rounded-lg transition">
+                                ${actionLabel}
+                            </button>
                         </div>
                     </article>
                 `;
@@ -774,21 +914,27 @@
 
         async function loadListings({ recordSearch = false } = {}) {
             const query = document.getElementById('searchInput').value.trim();
-            const category = document.getElementById('filterCategory').value;
-            const modality = document.getElementById('filterModality').value;
-            const city = document.getElementById('filterCity').value.trim();
+            const rawCity = document.getElementById('searchCityInput').value.trim();
+            const { city, state: uf } = parseCityStateInput(rawCity);
+            const quickCat = QUICK_CATEGORIES.find((c) => c.id === state.activeCategoryId);
 
             const titleEl = document.getElementById('listingsTitle');
-            if (state.activeTab === 'request') titleEl.textContent = 'Pedidos e Buscas Profissionais';
-            else if (state.activeTab === 'offer') titleEl.textContent = 'Ofertas de Serviço';
-            else titleEl.textContent = 'Serviços e Tarefas Recentes';
+            if (quickCat) {
+                titleEl.textContent = city ? `${quickCat.label} em ${city}` : `Resultados para ${quickCat.label}`;
+            } else if (state.activeTab === 'request') {
+                titleEl.textContent = city ? `Clientes procurando em ${city}` : 'Clientes procurando profissionais';
+            } else if (state.activeTab === 'offer') {
+                titleEl.textContent = city ? `Profissionais em ${city}` : 'Profissionais oferecendo serviço';
+            } else {
+                titleEl.textContent = city ? `Serviços e pedidos em ${city}` : 'Serviços e pedidos perto de você';
+            }
 
             const { data, error, isDemo, realCount = 0 } = await fetchListings({
                 query,
                 type: state.activeTab,
-                category,
-                modality,
-                city
+                categoryTerms: quickCat ? quickCat.terms : [],
+                city,
+                state: uf
             });
 
             if (error) {
@@ -800,7 +946,7 @@
             state.listings = data;
 
             const hasActiveFilter = Boolean(
-                query || category || modality || city || state.activeTab !== 'all'
+                query || rawCity || quickCat || state.activeTab !== 'all'
             );
             const shouldCap = !state.showAllListings && !hasActiveFilter && data.length > INITIAL_VISIBLE_COUNT;
             const visibleItems = shouldCap ? data.slice(0, INITIAL_VISIBLE_COUNT) : data;
@@ -808,13 +954,13 @@
             renderListings(visibleItems, { totalCount: data.length, isCapped: shouldCap });
 
             // Salva apenas buscas com Supabase ativo, usando realCount para não mascarar demanda reprimida
-            if (recordSearch && query && !isDemo) {
+            if (recordSearch && (query || quickCat) && !isDemo) {
                 logSearch({
                     userId: state.user?.id || null,
-                    queryText: query,
+                    queryText: query || quickCat.label,
                     listingType: state.activeTab,
                     city: city || state.user?.profile?.city || null,
-                    state: state.user?.profile?.state || null,
+                    state: uf || state.user?.profile?.state || null,
                     resultsCount: realCount
                 });
             }
@@ -828,21 +974,15 @@
             const isOffer = item.type === 'offer';
             const isDemoItem = Boolean(item.is_demo) || String(item.id).startsWith('demo-');
             const badgeClass = isOffer ? 'badge-offer' : 'badge-request';
-            const badgeText = isOffer ? 'Oferta de Serviço' : 'Busca Profissional';
+            const badgeText = isOffer ? 'Profissional' : 'Cliente procura';
             const isOwner = state.user && state.user.id === item.user_id;
-            const cityLabel = [item.city, item.state].filter(Boolean).join(' - ');
-            const loc = item.modality === 'remoto'
-                ? 'Remoto (online)'
-                : item.modality === 'hibrido'
-                    ? (cityLabel ? `Híbrido · ${cityLabel}` : 'Híbrido')
-                    : (cityLabel || 'Presencial');
             const tagsHtml = (item.tags || []).map((t) => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join(' ');
 
             const testNoticeHtml = isDemoItem ? `
                 <div class="mb-4 mr-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950">
                     <p class="font-bold">⚠️ Anúncio de teste (exemplo ilustrativo)</p>
                     <p class="mt-0.5 text-amber-900 leading-relaxed">
-                        Este anúncio não é real — ele está aqui apenas para mostrar como a plataforma funciona. Não é possível iniciar negociação por aqui.
+                        Este anúncio não é real — ele está aqui apenas para mostrar como a plataforma funciona. Não é possível chamar no chat por aqui.
                     </p>
                 </div>
             ` : '';
@@ -851,7 +991,7 @@
                 ? `
                     <div class="space-y-2">
                         <button type="button" disabled class="w-full bg-slate-200 text-slate-500 text-sm font-semibold py-2.5 rounded-xl cursor-not-allowed">
-                            Negociação indisponível em anúncio de teste
+                            Chat indisponível em anúncio de teste
                         </button>
                         <button id="btnPublishRealFromDemo" type="button" class="w-full bg-navy hover:bg-navy-dark text-white text-sm font-semibold py-2.5 rounded-xl transition">
                             ${isOffer ? 'Anunciar um serviço real' : 'Publicar um pedido real'}
@@ -860,20 +1000,20 @@
                 `
                 : isOwner
                     ? `<p class="text-xs text-center text-slate-500 bg-slate-50 py-2.5 rounded-xl">Este é o seu anúncio. Gerencie-o pelo seu Perfil.</p>`
-                    : `<button id="btnStartChat" type="button" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">Negociar pelo Chat</button>`;
+                    : `<button id="btnStartChat" type="button" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">${isOffer ? 'Chamar no chat' : 'Responder pedido no chat'}</button>`;
 
             document.getElementById('detailContent').innerHTML = `
                 ${testNoticeHtml}
                 <div class="pr-6">
                     <span class="${badgeClass} text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${badgeText}</span>
                     <h3 class="text-2xl font-bold text-navy mt-3">${escapeHtml(item.title)}</h3>
-                    <p class="text-lg font-semibold text-slate-900 mt-1">${isOffer ? 'Por' : 'Orçamento:'} ${escapeHtml(formatCurrency(item.price))}</p>
-                    <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.category)} · ${escapeHtml(loc)} ${item.deadline_text ? '· ' + escapeHtml(item.deadline_text) : ''}</p>
+                    <p class="text-lg font-semibold text-slate-900 mt-1">${escapeHtml(formatListingPrice(item))}</p>
+                    <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.category)} · ${escapeHtml(formatCardLocation(item))}${item.deadline_text ? ' · ' + escapeHtml(item.deadline_text) : ''}</p>
                 </div>
                 <p class="mt-4 text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(item.description)}</p>
                 ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
                 <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2.5">
                         ${renderAvatar(item.profiles)}
                         <div>
                             <p class="text-sm font-semibold text-slate-800">${escapeHtml(item.profiles?.display_name || 'Usuário')}</p>
@@ -985,7 +1125,6 @@
             state.activeChat = chat;
             renderChatList();
 
-            // Mobile: mostrar painel da conversa
             if (window.innerWidth < 640) {
                 document.getElementById('chatListPanel').classList.add('hidden');
             }
@@ -1003,7 +1142,7 @@
                     </div>
                 </div>
                 <button id="btnOpenDealClose" type="button" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
-                    ${chat.deal_closed ? 'Avaliar novamente' : 'Negócio fechado'}
+                    ${chat.deal_closed ? 'Avaliar novamente' : 'Serviço fechado'}
                 </button>
             `;
 
@@ -1081,7 +1220,7 @@
                 <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <p class="font-semibold text-slate-800 truncate">${escapeHtml(item.title)}</p>
-                        <p class="text-[11px] text-slate-500">${item.type === 'offer' ? 'Oferta de Serviço' : 'Busca Profissional'} · Status: ${escapeHtml(item.status)}</p>
+                        <p class="text-[11px] text-slate-500">${item.type === 'offer' ? 'Profissional' : 'Cliente procura'} · ${escapeHtml(item.status === 'active' ? 'Ativo' : 'Pausado')}</p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0 text-xs">
                         <button type="button" data-toggle-status="${escapeHtml(item.id)}" data-next-status="${item.status === 'active' ? 'paused' : 'active'}" class="text-navy font-semibold hover:underline">
@@ -1095,6 +1234,37 @@
             `).join('');
         }
 
+        function updatePriceModeUI() {
+            const mode = document.getElementById('pubPriceMode').value;
+            const wrap = document.getElementById('pubPriceWrap');
+            const label = document.getElementById('pubPriceLabel');
+            const input = document.getElementById('pubPrice');
+
+            if (mode === 'a_combinar') {
+                wrap.classList.add('hidden');
+                input.value = '';
+                input.required = false;
+                return;
+            }
+            wrap.classList.remove('hidden');
+            input.required = true;
+
+            const labels = {
+                diaria: 'Valor da diária (R$)',
+                m2: 'Valor por m² (R$)',
+                fechado: 'Preço fechado (R$)',
+                ate: 'Pago até (R$)',
+                visita: 'Valor da visita (R$)'
+            };
+            label.textContent = labels[mode] || 'Valor (R$)';
+        }
+
+        function updateLocationFieldsUI() {
+            const modality = document.getElementById('pubModality').value;
+            const fields = document.getElementById('pubLocationFields');
+            fields.classList.toggle('hidden', modality === 'remoto');
+        }
+
         function openPublishModal(defaultType = 'request') {
             if (!state.user) {
                 openModal('modalAuth');
@@ -1102,15 +1272,13 @@
             }
             const radio = document.querySelector(`input[name="pubType"][value="${defaultType}"]`);
             if (radio) radio.checked = true;
-            updatePublishPriceLabel(defaultType);
+            document.getElementById('pubPriceMode').value = 'a_combinar';
+            updatePriceModeUI();
+            updateLocationFieldsUI();
             if (state.user.profile?.city) document.getElementById('pubCity').value = state.user.profile.city;
             if (state.user.profile?.state) document.getElementById('pubState').value = state.user.profile.state;
+            if (state.user.profile?.neighborhood) document.getElementById('pubNeighborhood').value = state.user.profile.neighborhood;
             openModal('modalPublish');
-        }
-
-        function updatePublishPriceLabel(type) {
-            document.getElementById('pubPriceLabel').textContent =
-                type === 'offer' ? 'Preço fixo (R$)' : 'Orçamento estimado (R$)';
         }
 
         function updateStarUI() {
@@ -1135,38 +1303,50 @@
             }
         }
 
+        function clearAllFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchCityInput').value = '';
+            state.activeCategoryId = null;
+            state.showAllListings = false;
+            setActivePill('all');
+            renderQuickCategories();
+            loadListings();
+        }
+
         // Eventos da Interface
         function bindEvents() {
             document.getElementById('btnLogo').addEventListener('click', () => {
-                document.getElementById('searchInput').value = '';
-                document.getElementById('filterCategory').value = '';
-                document.getElementById('filterModality').value = '';
-                document.getElementById('filterCity').value = '';
-                state.showAllListings = false;
-                setActiveTab('all');
-                loadListings();
+                clearAllFilters();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
+            document.getElementById('btnClearFiltersEmpty').addEventListener('click', clearAllFilters);
+
             document.querySelectorAll('[data-nav-filter]').forEach((btn) => {
                 btn.addEventListener('click', () => {
-                    setActiveTab(btn.dataset.navFilter);
+                    state.activeCategoryId = null;
+                    renderQuickCategories();
+                    setActivePill(btn.dataset.navFilter);
                     loadListings();
                     document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth' });
                 });
             });
 
-            document.querySelectorAll('.search-tab').forEach((btn) => {
+            document.querySelectorAll('.pill-filter').forEach((btn) => {
                 btn.addEventListener('click', () => {
-                    setActiveTab(btn.dataset.tab);
+                    setActivePill(btn.dataset.pillFilter);
                     loadListings();
                 });
             });
 
-            document.getElementById('btnShowAll').addEventListener('click', () => {
-                state.showAllListings = true;
-                setActiveTab('all');
-                loadListings();
+            document.getElementById('categoryStrip').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-quick-cat]');
+                if (!btn) return;
+                const catId = btn.dataset.quickCat;
+                state.activeCategoryId = state.activeCategoryId === catId ? null : catId;
+                renderQuickCategories();
+                loadListings({ recordSearch: Boolean(state.activeCategoryId) });
+                document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
 
             document.getElementById('btnShowMoreListings').addEventListener('click', () => {
@@ -1176,19 +1356,17 @@
 
             document.getElementById('searchForm').addEventListener('submit', (e) => {
                 e.preventDefault();
+                state.activeCategoryId = null;
+                renderQuickCategories();
                 loadListings({ recordSearch: true });
                 document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth' });
-            });
-
-            ['filterCategory', 'filterModality', 'filterCity'].forEach((id) => {
-                document.getElementById(id).addEventListener('change', () => loadListings());
             });
 
             document.querySelectorAll('[data-open-publish]').forEach((btn) => {
                 btn.addEventListener('click', () => openPublishModal(btn.dataset.openPublish));
             });
 
-            document.getElementById('btnPublishHeader').addEventListener('click', () => openPublishModal('request'));
+            document.getElementById('btnPublishHeader').addEventListener('click', () => openPublishModal('offer'));
             document.getElementById('btnAuthHeader').addEventListener('click', () => {
                 state.user ? openProfileModal() : openModal('modalAuth');
             });
@@ -1225,9 +1403,8 @@
                 }
             });
 
-            document.querySelectorAll('input[name="pubType"]').forEach((r) => {
-                r.addEventListener('change', (e) => updatePublishPriceLabel(e.target.value));
-            });
+            document.getElementById('pubPriceMode').addEventListener('change', updatePriceModeUI);
+            document.getElementById('pubModality').addEventListener('change', updateLocationFieldsUI);
 
             document.getElementById('listingsGrid').addEventListener('click', (e) => {
                 const card = e.target.closest('[data-listing-id]');
@@ -1250,24 +1427,33 @@
                 btn.textContent = 'Publicando...';
 
                 const type = document.querySelector('input[name="pubType"]:checked').value;
-                const rawTags = document.getElementById('pubTags').value;
-                const tags = rawTags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
-                const priceVal = document.getElementById('pubPrice').value;
-                const radiusVal = document.getElementById('pubRadius').value;
+                const priceMode = document.getElementById('pubPriceMode').value;
+                const priceRaw = document.getElementById('pubPrice').value;
+                const modality = document.getElementById('pubModality').value;
+                const userDeadline = document.getElementById('pubDeadline').value.trim();
+
+                const modePrefixes = {
+                    diaria: 'Diária',
+                    m2: 'Por m²',
+                    ate: 'Pago até',
+                    visita: 'Visita'
+                };
+                const prefix = modePrefixes[priceMode] || '';
+                const deadlineText = [prefix, userDeadline].filter(Boolean).join(' · ') || null;
 
                 const { error } = await createListing({
                     user_id: state.user.id,
                     type,
                     title: document.getElementById('pubTitle').value.trim(),
                     category: document.getElementById('pubCategory').value,
-                    price: priceVal ? Number(priceVal) : null,
+                    price: priceMode === 'a_combinar' || !priceRaw ? null : Number(priceRaw),
                     description: document.getElementById('pubDescription').value.trim(),
-                    modality: document.getElementById('pubModality').value,
-                    deadline_text: document.getElementById('pubDeadline').value.trim() || null,
-                    city: document.getElementById('pubCity').value.trim() || null,
-                    state: document.getElementById('pubState').value.trim().toUpperCase() || null,
-                    service_radius_km: radiusVal ? Number(radiusVal) : null,
-                    tags
+                    modality,
+                    deadline_text: deadlineText,
+                    city: modality === 'remoto' ? null : (document.getElementById('pubCity').value.trim() || null),
+                    state: modality === 'remoto' ? null : (document.getElementById('pubState').value.trim().toUpperCase() || null),
+                    neighborhood: modality === 'remoto' ? null : (document.getElementById('pubNeighborhood').value.trim() || null),
+                    tags: []
                 });
 
                 btn.disabled = false;
@@ -1282,9 +1468,7 @@
                 e.target.reset();
                 closeModal('modalPublish');
                 showToast('Publicado com sucesso!');
-                state.showAllListings = false;
-                setActiveTab('all');
-                await loadListings();
+                clearAllFilters();
             });
 
             document.getElementById('chatForm').addEventListener('submit', async (e) => {
@@ -1417,7 +1601,7 @@
                 });
             });
 
-            // Instalação do PWA (em navegadores que suportam beforeinstallprompt)
+            // Instalação do PWA
             window.addEventListener('beforeinstallprompt', (e) => {
                 e.preventDefault();
                 state.deferredInstallPrompt = e;
@@ -1436,6 +1620,7 @@
         // Inicialização
         async function init() {
             populateCategories();
+            renderQuickCategories();
             bindEvents();
             updateStarUI();
 
