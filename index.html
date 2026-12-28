@@ -81,24 +81,24 @@
 
     <!-- Conteúdo Principal -->
     <main class="flex-1">
-        <!-- Hero + Barra de Busca -->
-        <section class="bg-gradient-to-b from-slate-50/80 to-white pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6">
+        <!-- Hero + Barra de Busca + Ações rápidas (amplo e leve) -->
+        <section class="bg-gradient-to-b from-slate-50/80 to-white pt-7 pb-5 sm:pt-8 sm:pb-6 px-4 sm:px-6">
             <div class="max-w-4xl mx-auto text-center">
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
+                <h1 class="text-3xl sm:text-[2.5rem] font-extrabold tracking-tight text-navy leading-[1.15]">
                     <span class="font-normal">QUEM PRECISA</span> POSTA.<br />
                     <span class="font-normal">QUEM SABE</span> RESOLVE.
                 </h1>
-                <p class="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto">
+                <p class="mt-2.5 text-sm sm:text-base text-slate-600 max-w-2xl mx-auto">
                     O ponto de encontro entre quem precisa de um trabalho no prazo e quem oferece serviços com preço fechado.
                 </p>
 
                 <!-- Barra de busca com abas clarificadas -->
-                <form id="searchForm" class="mt-8 max-w-2xl mx-auto text-left">
+                <form id="searchForm" class="mt-5 max-w-2xl mx-auto text-left">
                     <div class="grid grid-cols-2 rounded-t-xl overflow-hidden border border-b-0 border-slate-200 bg-slate-100">
-                        <button type="button" data-tab="request" class="search-tab py-2.5 text-sm font-semibold text-center transition bg-white text-navy shadow-sm">
+                        <button type="button" data-tab="request" class="search-tab py-2 text-sm font-semibold text-center transition bg-white text-navy shadow-sm">
                             Buscar Pedidos
                         </button>
-                        <button type="button" data-tab="offer" class="search-tab py-2.5 text-sm font-semibold text-center transition text-slate-600 hover:text-navy">
+                        <button type="button" data-tab="offer" class="search-tab py-2 text-sm font-semibold text-center transition text-slate-600 hover:text-navy">
                             Buscar Ofertas
                         </button>
                     </div>
@@ -134,55 +134,26 @@
                     </div>
                 </form>
 
-                <!-- Dois cards principais de ação (fiéis ao mockup) -->
-                <div class="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-4xl mx-auto text-left">
-                    <div class="bg-navy text-white rounded-2xl p-6 shadow-md flex flex-col justify-between gap-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="text-lg sm:text-xl font-bold">Quero contratar alguém</h2>
-                                <p class="mt-1 text-sm text-slate-200 leading-relaxed">
-                                    Diga o que você precisa, o prazo e quanto quer pagar. Profissionais mandam propostas.
-                                </p>
-                            </div>
-                        </div>
-                        <div>
-                            <button type="button" data-open-publish="request" class="bg-white hover:bg-slate-100 text-navy text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-                                Publicar minha necessidade
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-white text-navy border-2 border-navy rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
-                        <div class="flex items-start gap-4">
-                            <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
-                                </svg>
-                            </div>
-                            <div>
-                                <h2 class="text-lg sm:text-xl font-bold">Quero trabalhar e ganhar</h2>
-                                <p class="mt-1 text-sm text-slate-600 leading-relaxed">
-                                    Anuncie um serviço pronto com preço fixo (ex: Jardinagem completa por R$ 100).
-                                </p>
-                            </div>
-                        </div>
-                        <div>
-                            <button type="button" data-open-publish="offer" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
-                                Anunciar meu serviço
-                            </button>
-                        </div>
-                    </div>
+                <!-- Botões limpos de ação (sem comprimir a vitrine) -->
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <button type="button" data-open-publish="request" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                        </svg>
+                        Publicar minha necessidade
+                    </button>
+                    <button type="button" data-open-publish="offer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy border-2 border-navy text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition">
+                        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                        </svg>
+                        Anunciar meu serviço
+                    </button>
                 </div>
             </div>
         </section>
 
         <!-- Vitrine de Serviços e Tarefas -->
-        <section id="listingsSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <section id="listingsSection" class="max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-8">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
                 <h2 id="listingsTitle" class="text-xl sm:text-2xl font-bold text-slate-900">
                     Serviços e Tarefas Recentes
@@ -191,6 +162,12 @@
             </div>
 
             <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+            <div id="listingsMoreWrap" class="hidden mt-7 text-center">
+                <button id="btnShowMoreListings" type="button" class="inline-flex items-center justify-center bg-white border border-slate-300 hover:border-navy hover:bg-slate-50 text-navy text-sm font-semibold px-6 py-2.5 rounded-xl transition">
+                    Ver todos os anúncios
+                </button>
+            </div>
 
             <div id="listingsEmpty" class="hidden text-center py-12 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-2xl">
                 <p class="text-base font-semibold text-slate-700">Nenhum anúncio encontrado para essa busca.</p>
@@ -201,10 +178,57 @@
                 </div>
             </div>
         </section>
+
+        <!-- Dois cards principais de ação (com todo o respiro original) -->
+        <section class="max-w-4xl mx-auto px-4 sm:px-6 pt-4 pb-10">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 text-left">
+                <div class="bg-navy text-white rounded-2xl p-6 shadow-md flex flex-col justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold">Quero contratar alguém</h2>
+                            <p class="mt-1 text-sm text-slate-200 leading-relaxed">
+                                Diga o que você precisa, o prazo e quanto quer pagar. Profissionais mandam propostas.
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" data-open-publish="request" class="bg-white hover:bg-slate-100 text-navy text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+                            Publicar minha necessidade
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white text-navy border-2 border-navy rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold">Quero trabalhar e ganhar</h2>
+                            <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+                                Anuncie um serviço pronto com preço fixo (ex: Jardinagem completa por R$ 100).
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <button type="button" data-open-publish="offer" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+                            Anunciar meu serviço
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Rodapé com texto singelo de doação -->
-    <footer class="border-t border-slate-200 bg-slate-50 mt-10">
+    <footer class="border-t border-slate-200 bg-slate-50 mt-6">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="max-w-xl">
                 <p class="text-sm font-semibold text-navy">Feito pela comunidade, gratuito para trabalhar.</p>
@@ -583,10 +607,13 @@
             subscribeToChat, closeDealAndReview
         } from './js/chat.js';
 
+        const INITIAL_VISIBLE_COUNT = 6;
+
         const state = {
             user: null,
             activeTab: 'all', // 'all' | 'request' | 'offer'
             listings: [],
+            showAllListings: false,
             activeListing: null,
             chats: [],
             activeChat: null,
@@ -683,16 +710,25 @@
             return `<span class="w-6 h-6 rounded-full bg-navy/10 text-navy text-[11px] font-bold flex items-center justify-center">${initial}</span>`;
         }
 
-        function renderListings(items) {
+        function renderListings(items, { totalCount = items.length, isCapped = false } = {}) {
             const grid = document.getElementById('listingsGrid');
             const empty = document.getElementById('listingsEmpty');
             const count = document.getElementById('listingsCount');
+            const moreWrap = document.getElementById('listingsMoreWrap');
+            const moreBtn = document.getElementById('btnShowMoreListings');
 
-            count.textContent = items.length ? `${items.length} resultado${items.length === 1 ? '' : 's'}` : '';
+            if (totalCount === 0) {
+                count.textContent = '';
+            } else if (isCapped) {
+                count.textContent = `Mostrando ${items.length} de ${totalCount} resultados`;
+            } else {
+                count.textContent = `${totalCount} resultado${totalCount === 1 ? '' : 's'}`;
+            }
 
             if (!items.length) {
                 grid.innerHTML = '';
                 empty.classList.remove('hidden');
+                moreWrap.classList.add('hidden');
                 return;
             }
             empty.classList.add('hidden');
@@ -727,6 +763,13 @@
                     </article>
                 `;
             }).join('');
+
+            if (isCapped) {
+                moreBtn.textContent = `Ver todos os ${totalCount} anúncios`;
+                moreWrap.classList.remove('hidden');
+            } else {
+                moreWrap.classList.add('hidden');
+            }
         }
 
         async function loadListings({ recordSearch = false } = {}) {
@@ -755,7 +798,14 @@
             }
 
             state.listings = data;
-            renderListings(data);
+
+            const hasActiveFilter = Boolean(
+                query || category || modality || city || state.activeTab !== 'all'
+            );
+            const shouldCap = !state.showAllListings && !hasActiveFilter && data.length > INITIAL_VISIBLE_COUNT;
+            const visibleItems = shouldCap ? data.slice(0, INITIAL_VISIBLE_COUNT) : data;
+
+            renderListings(visibleItems, { totalCount: data.length, isCapped: shouldCap });
 
             // Salva apenas buscas com Supabase ativo, usando realCount para não mascarar demanda reprimida
             if (recordSearch && query && !isDemo) {
@@ -1092,6 +1142,7 @@
                 document.getElementById('filterCategory').value = '';
                 document.getElementById('filterModality').value = '';
                 document.getElementById('filterCity').value = '';
+                state.showAllListings = false;
                 setActiveTab('all');
                 loadListings();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1113,7 +1164,13 @@
             });
 
             document.getElementById('btnShowAll').addEventListener('click', () => {
+                state.showAllListings = true;
                 setActiveTab('all');
+                loadListings();
+            });
+
+            document.getElementById('btnShowMoreListings').addEventListener('click', () => {
+                state.showAllListings = true;
                 loadListings();
             });
 
@@ -1225,6 +1282,7 @@
                 e.target.reset();
                 closeModal('modalPublish');
                 showToast('Publicado com sucesso!');
+                state.showAllListings = false;
                 setActiveTab('all');
                 await loadListings();
             });
