@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0F2B46" />
+    <meta name="description" content="Quem precisa posta. Quem sabe resolve. Conectando quem precisa de um trabalho no prazo com quem oferece serviços com preço fechado." />
+    <title>ofertadeservico.com.br — Quem precisa posta. Quem sabe resolve.</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="assets/img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F2B46',
+                            dark: '#0A1E32',
+                            light: '#1B4166'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-white text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Banner discreto caso a anon key ainda não tenha sido colada em js/config.js -->
+    <div id="demoBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm px-4 py-2 text-center">
+        Modo de pré-visualização: cole sua chave pública (<code>anon</code>) em <code>js/config.js</code> para conectar ao seu banco Supabase ao vivo.
+    </div>
+
+    <!-- Cabeçalho -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <button id="btnLogo" type="button" class="flex items-center gap-2 text-left focus:outline-none">
+                <span class="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center shrink-0" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244" />
+                    </svg>
+                </span>
+                <span class="text-base sm:text-lg tracking-tight">
+                    <strong class="font-bold text-navy">ofertadeservico</strong><span class="text-slate-500 font-normal">.com.br</span>
+                </span>
+            </button>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-700">
+                <button type="button" data-nav-filter="request" class="hover:text-navy transition">Buscar Pedidos</button>
+                <button type="button" data-nav-filter="offer" class="hover:text-navy transition">Buscar Ofertas</button>
+                <button type="button" id="btnHowItWorksNav" class="hover:text-navy transition">Como Funciona</button>
+                <button type="button" id="btnDonateNav" class="hover:text-navy transition">Apoiar</button>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btnInstallPwa" type="button" class="hidden text-xs font-semibold text-navy border border-navy/30 rounded-lg px-2.5 py-1.5 hover:bg-slate-50 transition">
+                    Instalar App
+                </button>
+                <button id="btnOpenChatsHeader" type="button" class="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-navy px-2.5 py-1.5 rounded-lg transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+                    </svg>
+                    Chat
+                </button>
+                <button id="btnAuthHeader" type="button" class="text-sm font-semibold text-navy hover:bg-slate-100 px-3 py-2 rounded-lg transition">
+                    Entrar
+                </button>
+                <button id="btnPublishHeader" type="button" class="hidden sm:inline-flex items-center bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition">
+                    Publicar Grátis
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1">
+        <!-- Hero + Barra de Busca -->
+        <section class="bg-gradient-to-b from-slate-50/80 to-white pt-10 pb-8 sm:pt-14 sm:pb-10 px-4 sm:px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-navy leading-tight">
+                    <span class="font-normal">QUEM PRECISA</span> POSTA.<br />
+                    <span class="font-normal">QUEM SABE</span> RESOLVE.
+                </h1>
+                <p class="mt-4 text-sm sm:text-lg text-slate-600 max-w-2xl mx-auto">
+                    O ponto de encontro entre quem precisa de um trabalho no prazo e quem oferece serviços com preço fechado.
+                </p>
+
+                <!-- Barra de busca com abas clarificadas -->
+                <form id="searchForm" class="mt-8 max-w-2xl mx-auto text-left">
+                    <div class="grid grid-cols-2 rounded-t-xl overflow-hidden border border-b-0 border-slate-200 bg-slate-100">
+                        <button type="button" data-tab="request" class="search-tab py-2.5 text-sm font-semibold text-center transition bg-white text-navy shadow-sm">
+                            Buscar Pedidos
+                        </button>
+                        <button type="button" data-tab="offer" class="search-tab py-2.5 text-sm font-semibold text-center transition text-slate-600 hover:text-navy">
+                            Buscar Ofertas
+                        </button>
+                    </div>
+                    <div class="flex items-center bg-white border border-slate-200 rounded-b-xl p-1.5 shadow-sm">
+                        <input
+                            id="searchInput"
+                            type="text"
+                            placeholder="O que você precisa hoje? Ex: Jardinagem, Excel, Design..."
+                            class="flex-1 px-3 py-2 text-sm sm:text-base text-slate-800 placeholder:text-slate-400 focus:outline-none min-w-0"
+                        />
+                        <button type="submit" aria-label="Buscar" class="bg-navy hover:bg-navy-dark text-white rounded-lg p-2.5 sm:px-4 transition flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Filtros rápidos -->
+                    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                        <select id="filterCategory" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-navy">
+                            <option value="">Todas as categorias</option>
+                        </select>
+                        <select id="filterModality" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-navy">
+                            <option value="">Remoto ou presencial</option>
+                            <option value="remoto">Remoto</option>
+                            <option value="presencial">Presencial</option>
+                            <option value="hibrido">Híbrido</option>
+                        </select>
+                        <input id="filterCity" type="text" placeholder="Cidade (opcional)" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 w-36 focus:outline-none focus:border-navy" />
+                        <button id="btnShowAll" type="button" class="text-navy font-semibold hover:underline ml-auto">
+                            Ver todos
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Dois cards principais de ação (fiéis ao mockup) -->
+                <div class="mt-9 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 max-w-4xl mx-auto text-left">
+                    <div class="bg-navy text-white rounded-2xl p-6 shadow-md flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold">Quero contratar alguém</h2>
+                                <p class="mt-1 text-sm text-slate-200 leading-relaxed">
+                                    Diga o que você precisa, o prazo e quanto quer pagar. Profissionais mandam propostas.
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" data-open-publish="request" class="bg-white hover:bg-slate-100 text-navy text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+                                Publicar minha necessidade
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white text-navy border-2 border-navy rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center shrink-0">
+                                <svg class="w-6 h-6 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-bold">Quero trabalhar e ganhar</h2>
+                                <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+                                    Anuncie um serviço pronto com preço fixo (ex: Jardinagem completa por R$ 100).
+                                </p>
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" data-open-publish="offer" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2.5 rounded-lg transition">
+                                Anunciar meu serviço
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vitrine de Serviços e Tarefas -->
+        <section id="listingsSection" class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <h2 id="listingsTitle" class="text-xl sm:text-2xl font-bold text-slate-900">
+                    Serviços e Tarefas Recentes
+                </h2>
+                <span id="listingsCount" class="text-xs sm:text-sm text-slate-500"></span>
+            </div>
+
+            <div id="listingsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+
+            <div id="listingsEmpty" class="hidden text-center py-12 px-4 bg-slate-50 border border-dashed border-slate-300 rounded-2xl">
+                <p class="text-base font-semibold text-slate-700">Nenhum anúncio encontrado para essa busca.</p>
+                <p class="text-sm text-slate-500 mt-1">Que tal publicar agora e ser o primeiro da sua região?</p>
+                <div class="mt-4 flex justify-center gap-3 flex-wrap">
+                    <button type="button" data-open-publish="request" class="bg-navy text-white text-sm font-semibold px-4 py-2 rounded-lg">Publicar necessidade</button>
+                    <button type="button" data-open-publish="offer" class="bg-white border border-navy text-navy text-sm font-semibold px-4 py-2 rounded-lg">Anunciar serviço</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé com texto singelo de doação -->
+    <footer class="border-t border-slate-200 bg-slate-50 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="max-w-xl">
+                <p class="text-sm font-semibold text-navy">Feito pela comunidade, gratuito para trabalhar.</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                    Não cobramos comissão sobre o seu serviço. Se a plataforma ajudou você a fechar um negócio ou economizar tempo, considere fazer uma contribuição voluntária para manter os servidores no ar e o projeto vivo.
+                </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+                <button id="btnDonateFooter" type="button" class="bg-white border border-navy text-navy hover:bg-navy hover:text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+                    Apoiar o projeto
+                </button>
+                <button id="btnPrivacyFooter" type="button" class="text-xs text-slate-500 hover:text-navy underline">
+                    Privacidade e Termos
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Barra de navegação inferior (Mobile PWA) -->
+    <nav class="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 bg-white border-t border-slate-200 h-16 grid grid-cols-5 items-center text-[11px] font-medium text-slate-600">
+        <button type="button" data-mobile-nav="home" class="flex flex-col items-center justify-center gap-0.5 text-navy">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955a1.126 1.126 0 0 1 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75" />
+            </svg>
+            Início
+        </button>
+        <button type="button" data-mobile-nav="search" class="flex flex-col items-center justify-center gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+            Buscar
+        </button>
+        <button type="button" data-mobile-nav="publish" class="flex flex-col items-center justify-center -mt-4">
+            <span class="w-12 h-12 rounded-full bg-navy text-white shadow-lg flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                </svg>
+            </span>
+        </button>
+        <button type="button" data-mobile-nav="chat" class="flex flex-col items-center justify-center gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0ZM21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
+            </svg>
+            Chat
+        </button>
+        <button type="button" data-mobile-nav="profile" class="flex flex-col items-center justify-center gap-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+            </svg>
+            Perfil
+        </button>
+    </nav>
+
+    <!-- ================== MODAIS ================== -->
+
+    <!-- Modal Login OAuth -->
+    <div id="modalAuth" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 relative">
+            <button type="button" data-close-modal="modalAuth" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <h3 class="text-xl font-bold text-navy">Entrar com segurança</h3>
+            <p class="text-sm text-slate-600 mt-1">Não guardamos senhas. Use uma das suas contas seguras para continuar.</p>
+            <div class="mt-5 flex flex-col gap-3">
+                <button type="button" data-oauth="google" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 px-4 text-sm font-semibold text-slate-800 transition">
+                    <span class="w-5 h-5 rounded-full bg-red-500 text-white text-xs font-bold flex items-center justify-center">G</span>
+                    Continuar com Google
+                </button>
+                <button type="button" data-oauth="azure" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 px-4 text-sm font-semibold text-slate-800 transition">
+                    <span class="w-5 h-5 rounded bg-sky-600 text-white text-xs font-bold flex items-center justify-center">M</span>
+                    Continuar com Microsoft
+                </button>
+                <button type="button" data-oauth="facebook" class="w-full flex items-center justify-center gap-2.5 border border-slate-300 hover:bg-slate-50 rounded-xl py-2.5 px-4 text-sm font-semibold text-slate-800 transition">
+                    <span class="w-5 h-5 rounded-full bg-blue-600 text-white text-xs font-bold flex items-center justify-center">f</span>
+                    Continuar com Meta
+                </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-4 leading-relaxed">
+                Usamos apenas seu nome público e foto do perfil para identificar você nas negociações.
+            </p>
+        </div>
+    </div>
+
+    <!-- Modal Publicar Anúncio / Pedido -->
+    <div id="modalPublish" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 relative">
+            <button type="button" data-close-modal="modalPublish" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <h3 class="text-xl font-bold text-navy">Publicar gratuitamente</h3>
+
+            <form id="publishForm" class="mt-4 space-y-4">
+                <div class="grid grid-cols-2 gap-2">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="pubType" value="request" class="sr-only peer" checked />
+                        <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white text-sm font-semibold transition">
+                            Busca Profissional
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="pubType" value="offer" class="sr-only peer" />
+                        <div class="text-center py-2.5 px-2 rounded-xl border-2 border-slate-200 peer-checked:border-navy peer-checked:text-navy peer-checked:bg-slate-50 text-sm font-semibold transition">
+                            Oferta de Serviço
+                        </div>
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Título *</label>
+                    <input id="pubTitle" type="text" required maxlength="100" placeholder="Ex: Jardinagem Completa ou Criação de Planilha Excel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Categoria *</label>
+                        <select id="pubCategory" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></select>
+                    </div>
+                    <div>
+                        <label id="pubPriceLabel" class="block text-xs font-semibold text-slate-700 mb-1">Orçamento estimado (R$)</label>
+                        <input id="pubPrice" type="number" step="0.01" min="0" placeholder="150.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição detalhada *</label>
+                    <textarea id="pubDescription" required rows="3" placeholder="Explique o que está incluso ou o que você precisa..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Modalidade *</label>
+                        <select id="pubModality" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy">
+                            <option value="remoto">Remoto (online)</option>
+                            <option value="presencial">Presencial</option>
+                            <option value="hibrido">Híbrido</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Prazo / Disponibilidade</label>
+                        <input id="pubDeadline" type="text" placeholder="Ex: Disponível hoje ou Prazo: 2 dias" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    </div>
+                </div>
+
+                <div id="pubLocationFields" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
+                        <input id="pubCity" type="text" placeholder="Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">UF</label>
+                        <input id="pubState" type="text" maxlength="2" placeholder="GO" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:border-navy" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Raio (km)</label>
+                        <input id="pubRadius" type="number" min="1" placeholder="20" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Palavras-chave / Tags (separadas por vírgula)</label>
+                    <input id="pubTags" type="text" placeholder="Ex: excel, financeiro, dashboard" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                </div>
+
+                <button id="btnSubmitPublish" type="submit" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">
+                    Publicar agora
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes do Anúncio -->
+    <div id="modalDetail" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 relative">
+            <button type="button" data-close-modal="modalDetail" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- Modal Chat em Tempo Real -->
+    <div id="modalChats" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-4xl h-[88vh] sm:h-[78vh] flex flex-col overflow-hidden relative">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 bg-slate-50">
+                <h3 class="font-bold text-navy">Minhas Conversas</h3>
+                <button type="button" data-close-modal="modalChats" class="text-slate-500 hover:text-slate-800 px-2" aria-label="Fechar">✕</button>
+            </div>
+            <div class="flex-1 flex overflow-hidden">
+                <!-- Lista de chats -->
+                <div id="chatListPanel" class="w-full sm:w-72 border-r border-slate-200 overflow-y-auto bg-white">
+                    <div id="chatList" class="divide-y divide-slate-100"></div>
+                </div>
+                <!-- Conversa ativa -->
+                <div id="chatThreadPanel" class="hidden sm:flex flex-1 flex-col bg-slate-50">
+                    <div id="chatHeader" class="px-4 py-2.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
+                        <span class="text-sm text-slate-500">Selecione uma conversa para negociar</span>
+                    </div>
+                    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+                    <form id="chatForm" class="hidden p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                        <input id="chatInput" type="text" required placeholder="Escreva sua mensagem (pode combinar telefone/WhatsApp)..." class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2 rounded-xl transition">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Negócio Fechado + Avaliação + Lembrete de Doação -->
+    <div id="modalDealClose" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+            <button type="button" data-close-modal="modalDealClose" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+
+            <div id="dealFormView">
+                <h3 class="text-xl font-bold text-navy">Confirmar negócio fechado</h3>
+                <p class="text-sm text-slate-600 mt-1">Registre o resultado para fortalecer a reputação da comunidade.</p>
+                <form id="dealCloseForm" class="mt-4 space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Valor final combinado (R$)</label>
+                        <input id="dealFinalPrice" type="number" step="0.01" min="0" placeholder="Ex: 120.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sua avaliação (1 a 5 estrelas)</label>
+                        <div id="starSelector" class="flex gap-2 text-2xl cursor-pointer">
+                            <button type="button" data-star="1" class="text-amber-400">★</button>
+                            <button type="button" data-star="2" class="text-amber-400">★</button>
+                            <button type="button" data-star="3" class="text-amber-400">★</button>
+                            <button type="button" data-star="4" class="text-amber-400">★</button>
+                            <button type="button" data-star="5" class="text-amber-400">★</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Comentário (opcional)</label>
+                        <textarea id="dealComment" rows="2" placeholder="Como foi o atendimento ou o serviço?" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">
+                        Confirmar e avaliar
+                    </button>
+                </form>
+            </div>
+
+            <!-- Lembrete singelo de doação pós-negócio -->
+            <div id="dealThanksView" class="hidden text-center py-2">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto text-2xl">✓</div>
+                <h3 class="text-xl font-bold text-navy mt-3">Que ótimo que deu certo!</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    A plataforma é <strong>100% gratuita</strong> e não cobra nenhuma taxa sobre o seu trabalho. Se este negócio fez diferença para você, qualquer contribuição via Pix ajuda a manter os servidores no ar e o site vivo para todos.
+                </p>
+                <div class="mt-4 bg-slate-50 border border-slate-200 rounded-xl p-3">
+                    <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Chave Pix</p>
+                    <p id="dealPixKeyText" class="text-sm font-mono text-navy mt-0.5 break-all"></p>
+                    <button type="button" data-copy-pix="deal_closed" class="mt-2.5 w-full bg-navy hover:bg-navy-dark text-white text-sm font-semibold py-2 rounded-lg transition">
+                        Copiar chave Pix
+                    </button>
+                </div>
+                <button type="button" data-close-modal="modalDealClose" class="mt-3 text-xs text-slate-500 hover:text-navy underline">
+                    Agora não, voltar às conversas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Apoiar / Doação Voluntária -->
+    <div id="modalDonate" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative text-center">
+            <button type="button" data-close-modal="modalDonate" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <h3 class="text-xl font-bold text-navy">Apoie o Oferta de Serviço</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Construímos este espaço para que ninguém precise pagar comissão ou mensalidade para oferecer ou contratar um bom trabalho. Ele permanece no ar graças à colaboração voluntária de quem acredita no projeto.
+            </p>
+            <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+                <p class="text-[11px] uppercase tracking-wide text-slate-500 font-semibold">Chave Pix</p>
+                <p id="donatePixKeyText" class="text-sm font-mono text-navy mt-1 break-all"></p>
+                <button type="button" data-copy-pix="footer_modal" class="mt-3 w-full bg-navy hover:bg-navy-dark text-white text-sm font-semibold py-2.5 rounded-lg transition">
+                    Copiar chave Pix
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 mt-3">Qualquer valor — mesmo simbólico — faz enorme diferença. Obrigado por fazer parte!</p>
+        </div>
+    </div>
+
+    <!-- Modal Perfil e Meus Anúncios -->
+    <div id="modalProfile" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 relative">
+            <button type="button" data-close-modal="modalProfile" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <div class="flex items-center justify-between gap-3">
+                <h3 class="text-xl font-bold text-navy">Meu Perfil</h3>
+                <button id="btnSignOut" type="button" class="text-xs font-semibold text-red-600 hover:underline mr-6">Sair da conta</button>
+            </div>
+
+            <form id="profileForm" class="mt-4 space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nome público</label>
+                    <input id="profName" type="text" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
+                        <input id="profCity" type="text" placeholder="Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">UF</label>
+                        <input id="profState" type="text" maxlength="2" placeholder="GO" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase focus:outline-none focus:border-navy" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Bairro</label>
+                    <input id="profNeighborhood" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Sobre você</label>
+                    <textarea id="profBio" rows="2" placeholder="Conte rapidamente o que você faz ou procura..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy"></textarea>
+                </div>
+                <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-4 py-2 rounded-lg transition">
+                    Salvar perfil
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-slate-200">
+                <h4 class="font-bold text-slate-900 mb-3">Meus Anúncios e Pedidos</h4>
+                <div id="myListingsContainer" class="space-y-2 text-sm"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Como Funciona -->
+    <div id="modalHowItWorks" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+            <button type="button" data-close-modal="modalHowItWorks" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <h3 class="text-xl font-bold text-navy">Como funciona</h3>
+            <ol class="mt-4 space-y-3 text-sm text-slate-700 list-decimal pl-5">
+                <li><strong>Publique em 1 minuto:</strong> poste uma <em>Busca Profissional</em> (o que precisa) ou uma <em>Oferta de Serviço</em> (preço fechado).</li>
+                <li><strong>Negocie direto no chat:</strong> combine prazos, detalhes e, se preferir, troque telefone ou WhatsApp sem taxas nem intermediários.</li>
+                <li><strong>Feche e avalie:</strong> ao concluir, marque como negócio fechado para gerar reputação real para ambos os lados.</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Modal Denúncia -->
+    <div id="modalReport" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 relative">
+            <button type="button" data-close-modal="modalReport" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <h3 class="text-lg font-bold text-navy">Denunciar anúncio</h3>
+            <form id="reportForm" class="mt-3 space-y-3">
+                <select id="reportReason" required class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <option value="Spam ou propaganda enganosa">Spam ou propaganda enganosa</option>
+                    <option value="Suspeita de golpe ou fraude">Suspeita de golpe ou fraude</option>
+                    <option value="Conteúdo impróprio">Conteúdo impróprio</option>
+                    <option value="Categoria errada">Categoria errada</option>
+                    <option value="Outro">Outro</option>
+                </select>
+                <textarea id="reportDetails" rows="2" placeholder="Detalhes opcionais..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white text-sm font-semibold py-2 rounded-lg">Enviar denúncia</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Privacidade e Termos -->
+    <div id="modalPrivacy" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-panel bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[85vh] overflow-y-auto p-6 relative text-sm text-slate-700 space-y-3">
+            <button type="button" data-close-modal="modalPrivacy" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700" aria-label="Fechar">✕</button>
+            <h3 class="text-xl font-bold text-navy">Privacidade e Termos de Uso</h3>
+            <p><strong>1. Dados pessoais:</strong> o login é feito exclusivamente via provedores externos (Google, Microsoft ou Meta). Não armazenamos senhas. Salvamos apenas nome público, foto de perfil e localização opcional informada por você.</p>
+            <p><strong>2. Negociações:</strong> o ofertadeservico.com.br apenas aproxima interessados e não intermedia pagamentos nem garante a execução dos serviços combinados diretamente entre as partes.</p>
+            <p><strong>3. Inteligência da plataforma:</strong> termos pesquisados e estatísticas de anúncios são registrados de forma agregada para melhorar a busca e identificar demandas não atendidas por região.</p>
+            <p><strong>4. Contato:</strong> dúvidas ou pedidos de exclusão de conta podem ser enviados para o e-mail de suporte exibido na tela de login.</p>
+        </div>
+    </div>
+
+    <!-- Toast simples -->
+    <div id="toast" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-navy text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+    <!-- Lógica da Aplicação -->
+    <script type="module">
+        import { CATEGORIES, DONATION_CONFIG, isSupabaseConfigured } from './js/config.js';
+        import { signInWithProvider, signOut, getCurrentUser, updateProfile, onAuthStateChange } from './js/auth.js';
+        import {
+            fetchListings, fetchMyListings, createListing, updateListingStatus,
+            deleteListing, createReport, logSearch, logEvent
+        } from './js/db.js';
+        import {
+            getOrCreateChat, fetchMyChats, fetchMessages, sendMessage,
+            subscribeToChat, closeDealAndReview
+        } from './js/chat.js';
+
+        const state = {
+            user: null,
+            activeTab: 'all', // 'all' | 'request' | 'offer'
+            listings: [],
+            activeListing: null,
+            chats: [],
+            activeChat: null,
+            unsubscribeChat: null,
+            selectedStar: 5,
+            deferredInstallPrompt: null
+        };
+
+        // Helpers de segurança
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function safeUrl(url) {
+            if (!url) return '';
+            try {
+                const parsed = new URL(url);
+                return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : '';
+            } catch {
+                return '';
+            }
+        }
+
+        function formatCurrency(val) {
+            if (val === null || val === undefined || val === '') return 'A combinar';
+            return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+        }
+
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+            if (id === 'modalChats' && state.unsubscribeChat) {
+                state.unsubscribeChat();
+                state.unsubscribeChat = null;
+            }
+        }
+
+        function populateCategories() {
+            const filterSel = document.getElementById('filterCategory');
+            const pubSel = document.getElementById('pubCategory');
+            CATEGORIES.forEach((cat) => {
+                filterSel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`);
+                pubSel.insertAdjacentHTML('beforeend', `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`);
+            });
+        }
+
+        function setActiveTab(tab) {
+            state.activeTab = tab;
+            document.querySelectorAll('.search-tab').forEach((btn) => {
+                const isActive = btn.dataset.tab === tab;
+                btn.classList.toggle('bg-white', isActive);
+                btn.classList.toggle('text-navy', isActive);
+                btn.classList.toggle('shadow-sm', isActive);
+                btn.classList.toggle('text-slate-600', !isActive);
+            });
+        }
+
+        function updateAuthUI() {
+            const btnAuth = document.getElementById('btnAuthHeader');
+            const btnChats = document.getElementById('btnOpenChatsHeader');
+            if (state.user) {
+                const name = state.user.profile?.display_name || state.user.user_metadata?.name || 'Perfil';
+                btnAuth.textContent = name.split(' ')[0];
+                btnChats.classList.remove('hidden');
+            } else {
+                btnAuth.textContent = 'Entrar';
+                btnChats.classList.add('hidden');
+            }
+        }
+
+        function renderAvatar(profile) {
+            const name = profile?.display_name || 'Usuário';
+            const url = safeUrl(profile?.avatar_url);
+            if (url) {
+                return `<img src="${escapeHtml(url)}" alt="${escapeHtml(name)}" class="w-6 h-6 rounded-full object-cover border border-slate-200" />`;
+            }
+            const initial = escapeHtml(name.trim().charAt(0).toUpperCase() || 'U');
+            return `<span class="w-6 h-6 rounded-full bg-navy/10 text-navy text-[11px] font-bold flex items-center justify-center">${initial}</span>`;
+        }
+
+        function renderListings(items) {
+            const grid = document.getElementById('listingsGrid');
+            const empty = document.getElementById('listingsEmpty');
+            const count = document.getElementById('listingsCount');
+
+            count.textContent = items.length ? `${items.length} resultado${items.length === 1 ? '' : 's'}` : '';
+
+            if (!items.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = items.map((item) => {
+                const isOffer = item.type === 'offer';
+                const badgeClass = isOffer ? 'badge-offer' : 'badge-request';
+                const badgeText = isOffer ? 'Oferta de Serviço' : 'Busca Profissional';
+                const pricePrefix = isOffer ? 'Por' : 'Orçamento:';
+                const loc = item.modality === 'remoto'
+                    ? 'Remoto'
+                    : [item.city, item.state].filter(Boolean).join(' - ') || 'Presencial';
+                const rating = item.profiles?.rating_count > 0
+                    ? `<span class="text-amber-500">★</span> <strong class="text-slate-800">${Number(item.profiles.rating_avg).toFixed(1)}</strong> <span class="text-slate-500">(${Number(item.profiles.rating_count)} avaliações)</span>`
+                    : `<span class="text-slate-400">Novo na plataforma</span>`;
+
+                return `
+                    <article data-listing-id="${escapeHtml(item.id)}" class="listing-card bg-white border border-slate-200 hover:border-navy/40 hover:shadow-md rounded-2xl p-5 flex flex-col justify-between gap-4 cursor-pointer transition">
+                        <div>
+                            <h3 class="font-bold text-slate-900 text-base line-clamp-1">${escapeHtml(item.title)}</h3>
+                            <p class="text-sm text-slate-700 mt-1">${pricePrefix} <strong class="text-navy">${escapeHtml(formatCurrency(item.price))}</strong></p>
+                            <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.deadline_text || loc)} · ${escapeHtml(loc)}</p>
+                            <p class="text-xs mt-1.5">${rating}</p>
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <span class="${badgeClass} text-[11px] font-semibold px-2.5 py-0.5 rounded-full whitespace-nowrap">${badgeText}</span>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                ${renderAvatar(item.profiles)}
+                                <span class="text-xs font-medium text-slate-700 truncate">${escapeHtml(item.profiles?.display_name || 'Usuário')}</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        async function loadListings({ recordSearch = false } = {}) {
+            const query = document.getElementById('searchInput').value.trim();
+            const category = document.getElementById('filterCategory').value;
+            const modality = document.getElementById('filterModality').value;
+            const city = document.getElementById('filterCity').value.trim();
+
+            const titleEl = document.getElementById('listingsTitle');
+            if (state.activeTab === 'request') titleEl.textContent = 'Pedidos e Buscas Profissionais';
+            else if (state.activeTab === 'offer') titleEl.textContent = 'Ofertas de Serviço';
+            else titleEl.textContent = 'Serviços e Tarefas Recentes';
+
+            const { data, error, isDemo } = await fetchListings({
+                query,
+                type: state.activeTab,
+                category,
+                modality,
+                city
+            });
+
+            if (error) {
+                console.error(error);
+                showToast('Erro ao carregar anúncios.');
+                return;
+            }
+
+            state.listings = data;
+            renderListings(data);
+
+            if (recordSearch && query && !isDemo) {
+                logSearch({
+                    userId: state.user?.id || null,
+                    queryText: query,
+                    listingType: state.activeTab,
+                    city: city || state.user?.profile?.city || null,
+                    state: state.user?.profile?.state || null,
+                    resultsCount: data.length
+                });
+            }
+        }
+
+        function openListingDetail(listingId) {
+            const item = state.listings.find((l) => l.id === listingId);
+            if (!item) return;
+            state.activeListing = item;
+
+            const isOffer = item.type === 'offer';
+            const badgeClass = isOffer ? 'badge-offer' : 'badge-request';
+            const badgeText = isOffer ? 'Oferta de Serviço' : 'Busca Profissional';
+            const isOwner = state.user && state.user.id === item.user_id;
+            const loc = item.modality === 'remoto'
+                ? 'Remoto (online)'
+                : [item.city, item.state].filter(Boolean).join(' - ') || item.modality;
+            const tagsHtml = (item.tags || []).map((t) => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join(' ');
+
+            document.getElementById('detailContent').innerHTML = `
+                <div class="pr-6">
+                    <span class="${badgeClass} text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${badgeText}</span>
+                    <h3 class="text-2xl font-bold text-navy mt-3">${escapeHtml(item.title)}</h3>
+                    <p class="text-lg font-semibold text-slate-900 mt-1">${isOffer ? 'Por' : 'Orçamento:'} ${escapeHtml(formatCurrency(item.price))}</p>
+                    <p class="text-xs text-slate-500 mt-1">${escapeHtml(item.category)} · ${escapeHtml(loc)} ${item.deadline_text ? '· ' + escapeHtml(item.deadline_text) : ''}</p>
+                </div>
+                <p class="mt-4 text-sm text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(item.description)}</p>
+                ${tagsHtml ? `<div class="mt-3 flex flex-wrap gap-1.5">${tagsHtml}</div>` : ''}
+                <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        ${renderAvatar(item.profiles)}
+                        <div>
+                            <p class="text-sm font-semibold text-slate-800">${escapeHtml(item.profiles?.display_name || 'Usuário')}</p>
+                            <p class="text-xs text-slate-500">${item.profiles?.rating_count > 0 ? `★ ${Number(item.profiles.rating_avg).toFixed(1)} (${item.profiles.rating_count} avaliações)` : 'Novo na plataforma'}</p>
+                        </div>
+                    </div>
+                    ${!isOwner ? `<button id="btnReportListing" type="button" class="text-xs text-slate-400 hover:text-red-600 underline">Denunciar</button>` : ''}
+                </div>
+                <div class="mt-5">
+                    ${isOwner
+                        ? `<p class="text-xs text-center text-slate-500 bg-slate-50 py-2.5 rounded-xl">Este é o seu anúncio. Gerencie-o pelo seu Perfil.</p>`
+                        : `<button id="btnStartChat" type="button" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">Negociar pelo Chat</button>`
+                    }
+                </div>
+            `;
+
+            document.getElementById('btnStartChat')?.addEventListener('click', handleStartChat);
+            document.getElementById('btnReportListing')?.addEventListener('click', () => {
+                if (!state.user) return openModal('modalAuth');
+                openModal('modalReport');
+            });
+
+            openModal('modalDetail');
+            if (!String(item.id).startsWith('demo-')) {
+                logEvent({
+                    userId: state.user?.id || null,
+                    eventType: 'view_listing',
+                    listingId: item.id,
+                    city: item.city || null,
+                    state: item.state || null
+                });
+            }
+        }
+
+        async function handleStartChat() {
+            if (!isSupabaseConfigured()) {
+                showToast('Cole a chave anon em js/config.js para ativar o chat.');
+                return;
+            }
+            if (!state.user) {
+                closeModal('modalDetail');
+                openModal('modalAuth');
+                return;
+            }
+            const item = state.activeListing;
+            if (!item || item.user_id === state.user.id) return;
+
+            const { data: chat, error } = await getOrCreateChat({
+                listingId: item.id,
+                ownerId: item.user_id,
+                interestedId: state.user.id
+            });
+
+            if (error || !chat) {
+                console.error(error);
+                showToast('Não foi possível iniciar o chat.');
+                return;
+            }
+
+            logEvent({ userId: state.user.id, eventType: 'open_chat', listingId: item.id });
+            closeModal('modalDetail');
+            await openChatsModal(chat.id);
+        }
+
+        async function openChatsModal(openChatId = null) {
+            if (!state.user) {
+                openModal('modalAuth');
+                return;
+            }
+            openModal('modalChats');
+
+            const { data, error } = await fetchMyChats(state.user.id);
+            if (error) {
+                showToast('Erro ao carregar conversas.');
+                return;
+            }
+            state.chats = data;
+            renderChatList();
+
+            if (openChatId) {
+                const target = data.find((c) => c.id === openChatId);
+                if (target) selectChat(target);
+            }
+        }
+
+        function renderChatList() {
+            const listEl = document.getElementById('chatList');
+            if (!state.chats.length) {
+                listEl.innerHTML = `<p class="p-4 text-sm text-slate-500 text-center">Você ainda não iniciou nenhuma conversa.</p>`;
+                return;
+            }
+            listEl.innerHTML = state.chats.map((c) => {
+                const other = c.owner_id === state.user.id ? c.interested : c.owner;
+                const active = state.activeChat?.id === c.id;
+                return `
+                    <button type="button" data-chat-id="${escapeHtml(c.id)}" class="w-full text-left p-3.5 hover:bg-slate-50 transition ${active ? 'bg-slate-100' : ''}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-sm text-navy truncate">${escapeHtml(other?.display_name || 'Usuário')}</span>
+                            ${c.deal_closed ? `<span class="text-[10px] bg-emerald-100 text-emerald-700 font-semibold px-1.5 py-0.5 rounded">Fechado</span>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-500 truncate mt-0.5">${escapeHtml(c.listing?.title || 'Anúncio')}</p>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        async function selectChat(chat) {
+            state.activeChat = chat;
+            renderChatList();
+
+            // Mobile: mostrar painel da conversa
+            if (window.innerWidth < 640) {
+                document.getElementById('chatListPanel').classList.add('hidden');
+            }
+            const threadPanel = document.getElementById('chatThreadPanel');
+            threadPanel.classList.remove('hidden');
+            threadPanel.classList.add('flex');
+
+            const other = chat.owner_id === state.user.id ? chat.interested : chat.owner;
+            document.getElementById('chatHeader').innerHTML = `
+                <div class="flex items-center gap-2 min-w-0">
+                    <button id="btnBackToChatList" type="button" class="sm:hidden text-navy font-bold px-1.5">←</button>
+                    <div class="min-w-0">
+                        <p class="font-semibold text-sm text-navy truncate">${escapeHtml(other?.display_name || 'Usuário')}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${escapeHtml(chat.listing?.title || '')}</p>
+                    </div>
+                </div>
+                <button id="btnOpenDealClose" type="button" class="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                    ${chat.deal_closed ? 'Avaliar novamente' : 'Negócio fechado'}
+                </button>
+            `;
+
+            document.getElementById('btnBackToChatList')?.addEventListener('click', () => {
+                document.getElementById('chatListPanel').classList.remove('hidden');
+                threadPanel.classList.add('hidden');
+                threadPanel.classList.remove('flex');
+            });
+
+            document.getElementById('btnOpenDealClose')?.addEventListener('click', () => {
+                document.getElementById('dealFormView').classList.remove('hidden');
+                document.getElementById('dealThanksView').classList.add('hidden');
+                document.getElementById('dealFinalPrice').value = chat.final_price || chat.listing?.price || '';
+                document.getElementById('dealPixKeyText').textContent = DONATION_CONFIG.pixKey;
+                openModal('modalDealClose');
+            });
+
+            document.getElementById('chatForm').classList.remove('hidden');
+
+            const { data: msgs } = await fetchMessages(chat.id);
+            const msgBox = document.getElementById('chatMessages');
+            msgBox.innerHTML = '';
+            msgs.forEach(appendMessageBubble);
+
+            if (state.unsubscribeChat) state.unsubscribeChat();
+            state.unsubscribeChat = subscribeToChat(chat.id, (newMsg) => {
+                if (!document.querySelector(`[data-msg-id="${newMsg.id}"]`)) {
+                    appendMessageBubble(newMsg);
+                }
+            });
+        }
+
+        function appendMessageBubble(msg) {
+            const box = document.getElementById('chatMessages');
+            const mine = msg.sender_id === state.user?.id;
+            const time = msg.created_at
+                ? new Date(msg.created_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+                : '';
+            box.insertAdjacentHTML('beforeend', `
+                <div data-msg-id="${escapeHtml(msg.id)}" class="flex ${mine ? 'justify-end' : 'justify-start'}">
+                    <div class="max-w-[80%] rounded-2xl px-3.5 py-2 text-sm shadow-sm ${mine ? 'bg-navy text-white rounded-br-sm' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-sm'}">
+                        <p class="whitespace-pre-wrap break-words">${escapeHtml(msg.content)}</p>
+                        <p class="text-[10px] mt-1 text-right ${mine ? 'text-slate-300' : 'text-slate-400'}">${time}</p>
+                    </div>
+                </div>
+            `);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function openProfileModal() {
+            if (!state.user) {
+                openModal('modalAuth');
+                return;
+            }
+            const p = state.user.profile || {};
+            document.getElementById('profName').value = p.display_name || '';
+            document.getElementById('profCity').value = p.city || '';
+            document.getElementById('profState').value = p.state || '';
+            document.getElementById('profNeighborhood').value = p.neighborhood || '';
+            document.getElementById('profBio').value = p.bio || '';
+
+            openModal('modalProfile');
+            await loadMyListings();
+        }
+
+        async function loadMyListings() {
+            const box = document.getElementById('myListingsContainer');
+            box.innerHTML = `<p class="text-slate-500 text-xs">Carregando...</p>`;
+            const { data } = await fetchMyListings(state.user.id);
+            if (!data.length) {
+                box.innerHTML = `<p class="text-slate-500 text-xs">Você ainda não publicou nenhum anúncio ou pedido.</p>`;
+                return;
+            }
+            box.innerHTML = data.map((item) => `
+                <div class="border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="font-semibold text-slate-800 truncate">${escapeHtml(item.title)}</p>
+                        <p class="text-[11px] text-slate-500">${item.type === 'offer' ? 'Oferta de Serviço' : 'Busca Profissional'} · Status: ${escapeHtml(item.status)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0 text-xs">
+                        <button type="button" data-toggle-status="${escapeHtml(item.id)}" data-next-status="${item.status === 'active' ? 'paused' : 'active'}" class="text-navy font-semibold hover:underline">
+                            ${item.status === 'active' ? 'Pausar' : 'Ativar'}
+                        </button>
+                        <button type="button" data-delete-listing="${escapeHtml(item.id)}" class="text-red-600 font-semibold hover:underline">
+                            Excluir
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openPublishModal(defaultType = 'request') {
+            if (!state.user) {
+                openModal('modalAuth');
+                return;
+            }
+            const radio = document.querySelector(`input[name="pubType"][value="${defaultType}"]`);
+            if (radio) radio.checked = true;
+            updatePublishPriceLabel(defaultType);
+            if (state.user.profile?.city) document.getElementById('pubCity').value = state.user.profile.city;
+            if (state.user.profile?.state) document.getElementById('pubState').value = state.user.profile.state;
+            openModal('modalPublish');
+        }
+
+        function updatePublishPriceLabel(type) {
+            document.getElementById('pubPriceLabel').textContent =
+                type === 'offer' ? 'Preço fixo (R$)' : 'Orçamento estimado (R$)';
+        }
+
+        function updateStarUI() {
+            document.querySelectorAll('#starSelector button').forEach((btn) => {
+                const val = Number(btn.dataset.star);
+                btn.classList.toggle('text-amber-400', val <= state.selectedStar);
+                btn.classList.toggle('text-slate-300', val > state.selectedStar);
+            });
+        }
+
+        async function copyPixKey(source) {
+            try {
+                await navigator.clipboard.writeText(DONATION_CONFIG.pixKey);
+                showToast('Chave Pix copiada! Muito obrigado pelo apoio.');
+                logEvent({
+                    userId: state.user?.id || null,
+                    eventType: 'copy_pix_donation',
+                    metadata: { source }
+                });
+            } catch {
+                showToast('Copie manualmente a chave exibida na tela.');
+            }
+        }
+
+        // Eventos da Interface
+        function bindEvents() {
+            document.getElementById('btnLogo').addEventListener('click', () => {
+                document.getElementById('searchInput').value = '';
+                document.getElementById('filterCategory').value = '';
+                document.getElementById('filterModality').value = '';
+                document.getElementById('filterCity').value = '';
+                setActiveTab('all');
+                loadListings();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            document.querySelectorAll('[data-nav-filter]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    setActiveTab(btn.dataset.navFilter);
+                    loadListings();
+                    document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            document.querySelectorAll('.search-tab').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    setActiveTab(btn.dataset.tab);
+                    loadListings();
+                });
+            });
+
+            document.getElementById('btnShowAll').addEventListener('click', () => {
+                setActiveTab('all');
+                loadListings();
+            });
+
+            document.getElementById('searchForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                loadListings({ recordSearch: true });
+                document.getElementById('listingsSection').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            ['filterCategory', 'filterModality', 'filterCity'].forEach((id) => {
+                document.getElementById(id).addEventListener('change', () => loadListings());
+            });
+
+            document.querySelectorAll('[data-open-publish]').forEach((btn) => {
+                btn.addEventListener('click', () => openPublishModal(btn.dataset.openPublish));
+            });
+
+            document.getElementById('btnPublishHeader').addEventListener('click', () => openPublishModal('request'));
+            document.getElementById('btnAuthHeader').addEventListener('click', () => {
+                state.user ? openProfileModal() : openModal('modalAuth');
+            });
+            document.getElementById('btnOpenChatsHeader').addEventListener('click', () => openChatsModal());
+            document.getElementById('btnHowItWorksNav').addEventListener('click', () => openModal('modalHowItWorks'));
+
+            ['btnDonateNav', 'btnDonateFooter'].forEach((id) => {
+                document.getElementById(id).addEventListener('click', () => {
+                    document.getElementById('donatePixKeyText').textContent = DONATION_CONFIG.pixKey;
+                    openModal('modalDonate');
+                });
+            });
+            document.getElementById('btnPrivacyFooter').addEventListener('click', () => openModal('modalPrivacy'));
+
+            document.querySelectorAll('[data-oauth]').forEach((btn) => {
+                btn.addEventListener('click', () => signInWithProvider(btn.dataset.oauth));
+            });
+
+            document.getElementById('btnSignOut').addEventListener('click', signOut);
+
+            document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+                btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+            });
+
+            document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+                backdrop.addEventListener('click', (e) => {
+                    if (e.target === backdrop) closeModal(backdrop.id);
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((m) => closeModal(m.id));
+                }
+            });
+
+            document.querySelectorAll('input[name="pubType"]').forEach((r) => {
+                r.addEventListener('change', (e) => updatePublishPriceLabel(e.target.value));
+            });
+
+            document.getElementById('listingsGrid').addEventListener('click', (e) => {
+                const card = e.target.closest('[data-listing-id]');
+                if (card) openListingDetail(card.dataset.listingId);
+            });
+
+            document.getElementById('chatList').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-chat-id]');
+                if (!btn) return;
+                const chat = state.chats.find((c) => c.id === btn.dataset.chatId);
+                if (chat) selectChat(chat);
+            });
+
+            document.getElementById('publishForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!state.user) return openModal('modalAuth');
+
+                const btn = document.getElementById('btnSubmitPublish');
+                btn.disabled = true;
+                btn.textContent = 'Publicando...';
+
+                const type = document.querySelector('input[name="pubType"]:checked').value;
+                const rawTags = document.getElementById('pubTags').value;
+                const tags = rawTags.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+                const priceVal = document.getElementById('pubPrice').value;
+                const radiusVal = document.getElementById('pubRadius').value;
+
+                const { error } = await createListing({
+                    user_id: state.user.id,
+                    type,
+                    title: document.getElementById('pubTitle').value.trim(),
+                    category: document.getElementById('pubCategory').value,
+                    price: priceVal ? Number(priceVal) : null,
+                    description: document.getElementById('pubDescription').value.trim(),
+                    modality: document.getElementById('pubModality').value,
+                    deadline_text: document.getElementById('pubDeadline').value.trim() || null,
+                    city: document.getElementById('pubCity').value.trim() || null,
+                    state: document.getElementById('pubState').value.trim().toUpperCase() || null,
+                    service_radius_km: radiusVal ? Number(radiusVal) : null,
+                    tags
+                });
+
+                btn.disabled = false;
+                btn.textContent = 'Publicar agora';
+
+                if (error) {
+                    console.error(error);
+                    showToast('Erro ao publicar. Confira os campos e tente novamente.');
+                    return;
+                }
+
+                e.target.reset();
+                closeModal('modalPublish');
+                showToast('Publicado com sucesso!');
+                setActiveTab('all');
+                await loadListings();
+            });
+
+            document.getElementById('chatForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!state.activeChat || !state.user) return;
+                const input = document.getElementById('chatInput');
+                const content = input.value.trim();
+                if (!content) return;
+                input.value = '';
+
+                const { data, error } = await sendMessage({
+                    chatId: state.activeChat.id,
+                    senderId: state.user.id,
+                    content
+                });
+
+                if (error) {
+                    showToast('Erro ao enviar mensagem.');
+                    input.value = content;
+                } else if (data && !document.querySelector(`[data-msg-id="${data.id}"]`)) {
+                    appendMessageBubble(data);
+                }
+            });
+
+            document.getElementById('starSelector').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-star]');
+                if (!btn) return;
+                state.selectedStar = Number(btn.dataset.star);
+                updateStarUI();
+            });
+
+            document.getElementById('dealCloseForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!state.activeChat || !state.user) return;
+                const reviewedId = state.activeChat.owner_id === state.user.id
+                    ? state.activeChat.interested_id
+                    : state.activeChat.owner_id;
+
+                const { error } = await closeDealAndReview({
+                    chatId: state.activeChat.id,
+                    listingId: state.activeChat.listing_id,
+                    reviewerId: state.user.id,
+                    reviewedId,
+                    finalPrice: document.getElementById('dealFinalPrice').value,
+                    rating: state.selectedStar,
+                    comment: document.getElementById('dealComment').value
+                });
+
+                if (error) {
+                    console.error(error);
+                    showToast('Erro ao registrar fechamento.');
+                    return;
+                }
+
+                state.activeChat.deal_closed = true;
+                document.getElementById('dealFormView').classList.add('hidden');
+                document.getElementById('dealThanksView').classList.remove('hidden');
+                renderChatList();
+            });
+
+            document.querySelectorAll('[data-copy-pix]').forEach((btn) => {
+                btn.addEventListener('click', () => copyPixKey(btn.dataset.copyPix));
+            });
+
+            document.getElementById('profileForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!state.user) return;
+                const { data, error } = await updateProfile(state.user.id, {
+                    display_name: document.getElementById('profName').value.trim(),
+                    city: document.getElementById('profCity').value.trim(),
+                    state: document.getElementById('profState').value.trim(),
+                    neighborhood: document.getElementById('profNeighborhood').value.trim(),
+                    bio: document.getElementById('profBio').value.trim()
+                });
+                if (error) {
+                    showToast('Erro ao salvar perfil.');
+                    return;
+                }
+                state.user.profile = data;
+                updateAuthUI();
+                showToast('Perfil atualizado!');
+            });
+
+            document.getElementById('myListingsContainer').addEventListener('click', async (e) => {
+                const toggleBtn = e.target.closest('[data-toggle-status]');
+                if (toggleBtn) {
+                    await updateListingStatus(toggleBtn.dataset.toggleStatus, toggleBtn.dataset.nextStatus);
+                    await loadMyListings();
+                    await loadListings();
+                    return;
+                }
+                const delBtn = e.target.closest('[data-delete-listing]');
+                if (delBtn && confirm('Excluir este anúncio definitivamente?')) {
+                    await deleteListing(delBtn.dataset.deleteListing);
+                    await loadMyListings();
+                    await loadListings();
+                }
+            });
+
+            document.getElementById('reportForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!state.user || !state.activeListing) return;
+                const { error } = await createReport({
+                    reporterId: state.user.id,
+                    listingId: state.activeListing.id,
+                    reason: document.getElementById('reportReason').value,
+                    details: document.getElementById('reportDetails').value.trim()
+                });
+                if (error) {
+                    showToast('Erro ao enviar denúncia.');
+                    return;
+                }
+                e.target.reset();
+                closeModal('modalReport');
+                showToast('Denúncia registrada. Obrigado por ajudar a manter o site seguro.');
+            });
+
+            // Navegação inferior Mobile (PWA)
+            document.querySelectorAll('[data-mobile-nav]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.mobileNav;
+                    if (target === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+                    else if (target === 'search') {
+                        document.getElementById('searchInput').focus();
+                        document.getElementById('searchInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                    else if (target === 'publish') openPublishModal('request');
+                    else if (target === 'chat') openChatsModal();
+                    else if (target === 'profile') openProfileModal();
+                });
+            });
+
+            // Instalação do PWA (em navegadores que suportam beforeinstallprompt)
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                state.deferredInstallPrompt = e;
+                document.getElementById('btnInstallPwa').classList.remove('hidden');
+            });
+
+            document.getElementById('btnInstallPwa').addEventListener('click', async () => {
+                if (!state.deferredInstallPrompt) return;
+                state.deferredInstallPrompt.prompt();
+                await state.deferredInstallPrompt.userChoice;
+                state.deferredInstallPrompt = null;
+                document.getElementById('btnInstallPwa').classList.add('hidden');
+            });
+        }
+
+        // Inicialização
+        async function init() {
+            populateCategories();
+            bindEvents();
+            updateStarUI();
+
+            if (!isSupabaseConfigured()) {
+                document.getElementById('demoBanner').classList.remove('hidden');
+            }
+
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js').catch(() => {});
+            }
+
+            state.user = await getCurrentUser();
+            updateAuthUI();
+            await loadListings();
+
+            onAuthStateChange(async () => {
+                state.user = await getCurrentUser();
+                updateAuthUI();
+            });
+        }
+
+        init();
+    </script>
+</body>
+</html>

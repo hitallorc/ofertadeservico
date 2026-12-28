@@ -1,0 +1,22 @@
+{
+  "name": "Oferta de Serviço",
+  "short_name": "OfertaServiço",
+  "description": "Quem precisa posta. Quem sabe resolve. Marketplace gratuito de serviços e pedidos.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F2B46",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/assets/img/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

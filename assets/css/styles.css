@@ -1,0 +1,59 @@
+/* assets/css/styles.css */
+:root {
+    --navy: #0F2B46;
+    --navy-dark: #0A1E32;
+    --border-soft: #E2E8F0;
+    --bg-soft: #F8FAFC;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+    body {
+        padding-bottom: 0;
+    }
+}
+
+/* Badges clarificadas (alinhadas ao mockup) */
+.badge-offer {
+    background-color: #FFFFFF;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+}
+
+.badge-request {
+    background-color: var(--navy);
+    color: #FFFFFF;
+    border: 1.5px solid var(--navy);
+}
+
+/* Barra inferior estilo aplicativo no celular */
+.mobile-bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom);
+    box-shadow: 0 -4px 16px rgba(15, 43, 70, 0.08);
+}
+
+/* Animação leve nos modais */
+@keyframes modalFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-panel {
+    animation: modalFade 0.16s ease-out;
+}
