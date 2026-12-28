@@ -185,18 +185,17 @@
                                 aria-label="Usar minha localização"
                                 class="p-1.5 text-navy/70 hover:text-navy hover:bg-slate-100 rounded-lg transition shrink-0"
                             >
-                                <svg id="iconLocationTarget" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <svg data-loc-target class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" />
                                     <circle cx="12" cy="12" r="5.25" />
                                     <circle cx="12" cy="12" r="1.5" fill="currentColor" />
                                 </svg>
-                                <svg id="iconLocationSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                <svg data-loc-spinner class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
                                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
                                 </svg>
                             </button>
 
-                            <!-- Lista suspensa de sugestões -->
                             <div
                                 id="citySuggestions"
                                 role="listbox"
@@ -418,7 +417,53 @@
                 <div id="pubLocationFields" class="grid grid-cols-2 sm:grid-cols-6 gap-2">
                     <div class="col-span-2 sm:col-span-3">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
-                        <input id="pubCity" type="text" placeholder="Ex: Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <div id="pubCityWrap" class="relative flex items-center border border-slate-300 rounded-lg focus-within:border-navy bg-white pr-1">
+                            <input
+                                id="pubCity"
+                                type="text"
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="pubCitySuggestions"
+                                placeholder="Ex: Minaçu"
+                                class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg focus:outline-none bg-transparent"
+                            />
+                            <button
+                                id="btnClearPubCity"
+                                type="button"
+                                title="Limpar cidade"
+                                aria-label="Limpar cidade"
+                                class="hidden p-1 text-slate-400 hover:text-slate-700 rounded-md transition shrink-0"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                            <button
+                                id="btnUseMyLocationPub"
+                                type="button"
+                                title="Usar minha localização"
+                                aria-label="Usar minha localização"
+                                class="p-1.5 text-navy/70 hover:text-navy hover:bg-slate-100 rounded-md transition shrink-0"
+                            >
+                                <svg data-loc-target class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" />
+                                    <circle cx="12" cy="12" r="5.25" />
+                                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                                </svg>
+                                <svg data-loc-spinner class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
+                                </svg>
+                            </button>
+
+                            <div
+                                id="pubCitySuggestions"
+                                role="listbox"
+                                class="hidden absolute left-0 right-0 sm:right-auto sm:w-[19rem] bottom-full mb-2 bg-white border border-slate-200 rounded-2xl shadow-lg z-40 overflow-hidden text-left"
+                            ></div>
+                        </div>
                     </div>
                     <div class="col-span-1 sm:col-span-1">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
@@ -562,7 +607,53 @@
                 <div class="grid grid-cols-3 gap-2">
                     <div class="col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Cidade</label>
-                        <input id="profCity" type="text" placeholder="Ex: Minaçu" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-navy" />
+                        <div id="profCityWrap" class="relative flex items-center border border-slate-300 rounded-lg focus-within:border-navy bg-white pr-1">
+                            <input
+                                id="profCity"
+                                type="text"
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="profCitySuggestions"
+                                placeholder="Ex: Minaçu"
+                                class="flex-1 min-w-0 px-3 py-2 text-sm rounded-lg focus:outline-none bg-transparent"
+                            />
+                            <button
+                                id="btnClearProfCity"
+                                type="button"
+                                title="Limpar cidade"
+                                aria-label="Limpar cidade"
+                                class="hidden p-1 text-slate-400 hover:text-slate-700 rounded-md transition shrink-0"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                            <button
+                                id="btnUseMyLocationProf"
+                                type="button"
+                                title="Usar minha localização"
+                                aria-label="Usar minha localização"
+                                class="p-1.5 text-navy/70 hover:text-navy hover:bg-slate-100 rounded-md transition shrink-0"
+                            >
+                                <svg data-loc-target class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" />
+                                    <circle cx="12" cy="12" r="5.25" />
+                                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                                </svg>
+                                <svg data-loc-spinner class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
+                                </svg>
+                            </button>
+
+                            <div
+                                id="profCitySuggestions"
+                                role="listbox"
+                                class="hidden absolute left-0 right-0 sm:right-auto sm:w-[19rem] top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-lg z-40 overflow-hidden text-left"
+                            ></div>
+                        </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
@@ -757,9 +848,10 @@
             unsubscribeChat: null,
             selectedStar: 5,
             deferredInstallPrompt: null,
-            locating: false,
-            cityHighlightIndex: -1
+            locating: false
         };
+
+        const cityControllers = [];
 
         // Helpers de segurança e texto
         function escapeHtml(value) {
@@ -957,36 +1049,6 @@
             return [...starts, ...wordStarts, ...contains].slice(0, max);
         }
 
-        function updateCityClearButton() {
-            const input = document.getElementById('searchCityInput');
-            const clearBtn = document.getElementById('btnClearCity');
-            clearBtn.classList.toggle('hidden', !input.value.trim());
-        }
-
-        function isCityDropdownOpen() {
-            return !document.getElementById('citySuggestions').classList.contains('hidden');
-        }
-
-        function closeCitySuggestions() {
-            document.getElementById('citySuggestions').classList.add('hidden');
-            document.getElementById('searchCityInput').setAttribute('aria-expanded', 'false');
-            state.cityHighlightIndex = -1;
-        }
-
-        function openCitySuggestions() {
-            renderCitySuggestions();
-            document.getElementById('citySuggestions').classList.remove('hidden');
-            document.getElementById('searchCityInput').setAttribute('aria-expanded', 'true');
-        }
-
-        function updateCityHighlight() {
-            const rows = document.querySelectorAll('#citySuggestions [data-city-option]');
-            rows.forEach((row, idx) => {
-                const isActive = idx === state.cityHighlightIndex;
-                row.classList.toggle('bg-slate-100', isActive);
-            });
-        }
-
         function renderCityLabelHtml(label) {
             const parts = label.split(' - ');
             if (parts.length === 2) {
@@ -995,67 +1057,9 @@
             return `<span class="font-semibold text-slate-800">${escapeHtml(label)}</span>`;
         }
 
-        function renderCitySuggestions() {
-            const box = document.getElementById('citySuggestions');
-            const rawQuery = document.getElementById('searchCityInput').value.trim();
-            const matches = getCitySuggestions(rawQuery, 6);
-
-            const locButtonHtml = `
-                <button
-                    type="button"
-                    role="option"
-                    data-city-option="true"
-                    data-city-action="use-location"
-                    ${state.locating ? 'disabled' : ''}
-                    class="w-full px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-semibold text-navy hover:bg-slate-50 border-b border-slate-100 transition text-left disabled:opacity-70"
-                >
-                    ${state.locating
-                        ? `<svg class="w-4 h-4 animate-spin shrink-0 text-navy" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path></svg><span>Buscando sua localização...</span>`
-                        : `<svg class="w-4 h-4 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" /><circle cx="12" cy="12" r="5.25" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg><span>Usar minha localização</span>`
-                    }
-                </button>
-            `;
-
-            let listHtml = '';
-            if (matches.length > 0) {
-                const sectionTitle = rawQuery ? 'Cidades sugeridas' : 'Sugestões rápidas';
-                listHtml = `
-                    <p class="px-3.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">${sectionTitle}</p>
-                    <div class="max-h-60 overflow-y-auto pb-1">
-                        ${matches.map((entry) => `
-                            <button
-                                type="button"
-                                role="option"
-                                data-city-option="true"
-                                data-city-value="${escapeHtml(entry.label)}"
-                                class="w-full px-3.5 py-2 flex items-center gap-2.5 text-sm hover:bg-slate-50 transition text-left"
-                            >
-                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                                </svg>
-                                <span class="truncate">${renderCityLabelHtml(entry.label)}</span>
-                            </button>
-                        `).join('')}
-                    </div>
-                `;
-            } else {
-                const msg = citiesFetchPromise
-                    ? 'Carregando cidades do Brasil...'
-                    : `Nenhuma cidade encontrada para "${escapeHtml(rawQuery)}".`;
-                listHtml = `<p class="px-3.5 py-3 text-xs text-slate-500">${msg}</p>`;
-            }
-
-            box.innerHTML = locButtonHtml + listHtml;
-            updateCityHighlight();
-        }
-
         function setLocatingUI(isLocating) {
             state.locating = isLocating;
-            document.getElementById('iconLocationTarget').classList.toggle('hidden', isLocating);
-            document.getElementById('iconLocationSpinner').classList.toggle('hidden', !isLocating);
-            document.getElementById('btnUseMyLocationInline').disabled = isLocating;
-            if (isCityDropdownOpen()) renderCitySuggestions();
+            cityControllers.forEach((ctrl) => ctrl.syncLocating());
         }
 
         async function reverseGeocode(lat, lon) {
@@ -1110,7 +1114,7 @@
             return null;
         }
 
-        function handleUseMyLocation() {
+        function handleUseMyLocation(targetCtrl) {
             if (state.locating) return;
             if (!('geolocation' in navigator)) {
                 showToast('Seu navegador não permite localização automática. Digite sua cidade.');
@@ -1124,11 +1128,8 @@
                     const label = await reverseGeocode(pos.coords.latitude, pos.coords.longitude);
                     setLocatingUI(false);
                     if (label) {
-                        document.getElementById('searchCityInput').value = label;
-                        updateCityClearButton();
-                        closeCitySuggestions();
+                        targetCtrl.applySelection(label);
                         showToast(`Localização definida: ${label}`);
-                        await loadListings({ recordSearch: false });
                     } else {
                         showToast('Não foi possível identificar sua cidade. Digite o nome dela.');
                     }
@@ -1147,11 +1148,201 @@
             );
         }
 
-        function selectCitySuggestion(cityLabel) {
-            document.getElementById('searchCityInput').value = cityLabel;
-            updateCityClearButton();
-            closeCitySuggestions();
-            loadListings({ recordSearch: false });
+        // Controlador reutilizável para Busca, Anunciar grátis e Meu Perfil
+        function attachCityAutocomplete({
+            wrapId,
+            inputId,
+            suggestionsId,
+            clearBtnId,
+            locateBtnId,
+            stateInputId = null, // Se preenchido, separa cidade e UF nos dois campos
+            onSelect = null,
+            onClear = null
+        }) {
+            const wrap = document.getElementById(wrapId);
+            const input = document.getElementById(inputId);
+            const box = document.getElementById(suggestionsId);
+            const clearBtn = document.getElementById(clearBtnId);
+            const locateBtn = document.getElementById(locateBtnId);
+            const stateInput = stateInputId ? document.getElementById(stateInputId) : null;
+            const targetIcon = locateBtn.querySelector('[data-loc-target]');
+            const spinnerIcon = locateBtn.querySelector('[data-loc-spinner]');
+
+            let highlightIndex = -1;
+
+            const isOpen = () => !box.classList.contains('hidden');
+
+            const syncClear = () => {
+                clearBtn.classList.toggle('hidden', !input.value.trim());
+            };
+
+            const close = () => {
+                box.classList.add('hidden');
+                input.setAttribute('aria-expanded', 'false');
+                highlightIndex = -1;
+            };
+
+            const updateHighlight = () => {
+                const rows = box.querySelectorAll('[data-city-option]');
+                rows.forEach((row, idx) => {
+                    row.classList.toggle('bg-slate-100', idx === highlightIndex);
+                });
+            };
+
+            const render = () => {
+                const rawQuery = input.value.trim();
+                const matches = getCitySuggestions(rawQuery, stateInput ? 5 : 6);
+
+                const locButtonHtml = `
+                    <button
+                        type="button"
+                        role="option"
+                        data-city-option="true"
+                        data-city-action="use-location"
+                        ${state.locating ? 'disabled' : ''}
+                        class="w-full px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-semibold text-navy hover:bg-slate-50 border-b border-slate-100 transition text-left disabled:opacity-70"
+                    >
+                        ${state.locating
+                            ? `<svg class="w-4 h-4 animate-spin shrink-0 text-navy" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path></svg><span>Buscando sua localização...</span>`
+                            : `<svg class="w-4 h-4 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" /><circle cx="12" cy="12" r="5.25" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg><span>Usar minha localização</span>`
+                        }
+                    </button>
+                `;
+
+                let listHtml = '';
+                if (matches.length > 0) {
+                    const sectionTitle = rawQuery ? 'Cidades sugeridas' : 'Sugestões rápidas';
+                    listHtml = `
+                        <p class="px-3.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">${sectionTitle}</p>
+                        <div class="max-h-52 overflow-y-auto pb-1">
+                            ${matches.map((entry) => `
+                                <button
+                                    type="button"
+                                    role="option"
+                                    data-city-option="true"
+                                    data-city-value="${escapeHtml(entry.label)}"
+                                    class="w-full px-3.5 py-2 flex items-center gap-2.5 text-sm hover:bg-slate-50 transition text-left"
+                                >
+                                    <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                    </svg>
+                                    <span class="truncate">${renderCityLabelHtml(entry.label)}</span>
+                                </button>
+                            `).join('')}
+                        </div>
+                    `;
+                } else {
+                    const msg = citiesFetchPromise
+                        ? 'Carregando cidades do Brasil...'
+                        : `Nenhuma cidade encontrada para "${escapeHtml(rawQuery)}".`;
+                    listHtml = `<p class="px-3.5 py-3 text-xs text-slate-500">${msg}</p>`;
+                }
+
+                box.innerHTML = locButtonHtml + listHtml;
+                updateHighlight();
+            };
+
+            const open = () => {
+                render();
+                box.classList.remove('hidden');
+                input.setAttribute('aria-expanded', 'true');
+            };
+
+            const syncLocating = () => {
+                targetIcon.classList.toggle('hidden', state.locating);
+                spinnerIcon.classList.toggle('hidden', !state.locating);
+                locateBtn.disabled = state.locating;
+                if (isOpen()) render();
+            };
+
+            const applySelection = (label) => {
+                if (stateInput) {
+                    const { city, state: uf } = parseCityStateInput(label);
+                    input.value = city || label;
+                    if (uf) stateInput.value = uf;
+                } else {
+                    input.value = label;
+                }
+                syncClear();
+                close();
+                if (onSelect) onSelect(label);
+            };
+
+            const ctrl = { wrap, isOpen, open, close, render, syncClear, syncLocating, applySelection };
+
+            input.addEventListener('focus', () => {
+                open();
+                ensureBrazilianCitiesLoaded().then(() => {
+                    if (isOpen()) render();
+                });
+            });
+
+            input.addEventListener('input', () => {
+                highlightIndex = -1;
+                syncClear();
+                open();
+            });
+
+            input.addEventListener('keydown', (e) => {
+                const rows = Array.from(box.querySelectorAll('[data-city-option]'));
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (!isOpen()) open();
+                    const updatedRows = box.querySelectorAll('[data-city-option]');
+                    if (!updatedRows.length) return;
+                    highlightIndex = (highlightIndex + 1) % updatedRows.length;
+                    updateHighlight();
+                } else if (e.key === 'ArrowUp') {
+                    if (!isOpen() || !rows.length) return;
+                    e.preventDefault();
+                    highlightIndex = (highlightIndex - 1 + rows.length) % rows.length;
+                    updateHighlight();
+                } else if (e.key === 'Enter' && isOpen() && highlightIndex >= 0 && rows[highlightIndex]) {
+                    e.preventDefault();
+                    const target = rows[highlightIndex];
+                    if (target.dataset.cityAction === 'use-location') {
+                        handleUseMyLocation(ctrl);
+                    } else if (target.dataset.cityValue) {
+                        applySelection(target.dataset.cityValue);
+                    }
+                } else if (e.key === 'Escape' && isOpen()) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    close();
+                }
+            });
+
+            box.addEventListener('click', (e) => {
+                const locBtn = e.target.closest('[data-city-action="use-location"]');
+                if (locBtn) {
+                    e.stopPropagation();
+                    handleUseMyLocation(ctrl);
+                    return;
+                }
+                const cityBtn = e.target.closest('[data-city-value]');
+                if (cityBtn) {
+                    e.stopPropagation();
+                    applySelection(cityBtn.dataset.cityValue);
+                }
+            });
+
+            locateBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleUseMyLocation(ctrl);
+            });
+
+            clearBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                input.value = '';
+                if (stateInput) stateInput.value = '';
+                syncClear();
+                close();
+                if (onClear) onClear();
+            });
+
+            cityControllers.push(ctrl);
+            return ctrl;
         }
 
         function showToast(msg) {
@@ -1168,6 +1359,7 @@
 
         function closeModal(id) {
             document.getElementById(id)?.classList.add('hidden');
+            cityControllers.forEach((c) => c.close());
             if (id === 'modalChats' && state.unsubscribeChat) {
                 state.unsubscribeChat();
                 state.unsubscribeChat = null;
@@ -1610,6 +1802,8 @@
             document.getElementById('profState').value = p.state || '';
             document.getElementById('profNeighborhood').value = p.neighborhood || '';
             document.getElementById('profBio').value = p.bio || '';
+            profCityCtrl?.syncClear();
+            profCityCtrl?.close();
 
             openModal('modalProfile');
             await loadMyListings();
@@ -1670,6 +1864,7 @@
             const modality = document.getElementById('pubModality').value;
             const fields = document.getElementById('pubLocationFields');
             fields.classList.toggle('hidden', modality === 'remoto');
+            if (modality === 'remoto') pubCityCtrl?.close();
         }
 
         function openPublishModal(defaultType = 'request') {
@@ -1685,6 +1880,8 @@
             if (state.user.profile?.city) document.getElementById('pubCity').value = state.user.profile.city;
             if (state.user.profile?.state) document.getElementById('pubState').value = state.user.profile.state;
             if (state.user.profile?.neighborhood) document.getElementById('pubNeighborhood').value = state.user.profile.neighborhood;
+            pubCityCtrl?.syncClear();
+            pubCityCtrl?.close();
             openModal('modalPublish');
         }
 
@@ -1710,11 +1907,15 @@
             }
         }
 
+        let searchCityCtrl = null;
+        let pubCityCtrl = null;
+        let profCityCtrl = null;
+
         function clearAllFilters() {
             document.getElementById('searchInput').value = '';
             document.getElementById('searchCityInput').value = '';
-            updateCityClearButton();
-            closeCitySuggestions();
+            searchCityCtrl?.syncClear();
+            searchCityCtrl?.close();
             state.activeCategoryId = null;
             state.showAllListings = false;
             setActivePill('all');
@@ -1724,91 +1925,49 @@
 
         // Eventos da Interface
         function bindEvents() {
+            // Autocomplete + GPS nos 3 campos de cidade
+            searchCityCtrl = attachCityAutocomplete({
+                wrapId: 'cityAutocompleteWrap',
+                inputId: 'searchCityInput',
+                suggestionsId: 'citySuggestions',
+                clearBtnId: 'btnClearCity',
+                locateBtnId: 'btnUseMyLocationInline',
+                onSelect: () => loadListings({ recordSearch: false }),
+                onClear: () => loadListings({ recordSearch: false })
+            });
+
+            pubCityCtrl = attachCityAutocomplete({
+                wrapId: 'pubCityWrap',
+                inputId: 'pubCity',
+                suggestionsId: 'pubCitySuggestions',
+                clearBtnId: 'btnClearPubCity',
+                locateBtnId: 'btnUseMyLocationPub',
+                stateInputId: 'pubState'
+            });
+
+            profCityCtrl = attachCityAutocomplete({
+                wrapId: 'profCityWrap',
+                inputId: 'profCity',
+                suggestionsId: 'profCitySuggestions',
+                clearBtnId: 'btnClearProfCity',
+                locateBtnId: 'btnUseMyLocationProf',
+                stateInputId: 'profState'
+            });
+
+            document.addEventListener('click', (e) => {
+                cityControllers.forEach((ctrl) => {
+                    if (!ctrl.wrap.contains(e.target)) {
+                        ctrl.close();
+                    }
+                });
+            });
+
             document.getElementById('btnLogo').addEventListener('click', () => {
                 clearAllFilters();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
 
             document.getElementById('btnClearFiltersEmpty').addEventListener('click', clearAllFilters);
-
-            // Eventos do campo de cidade (Autocomplete + GPS)
-            const cityInput = document.getElementById('searchCityInput');
-            const cityWrap = document.getElementById('cityAutocompleteWrap');
-            const citySuggestionsEl = document.getElementById('citySuggestions');
-
-            cityInput.addEventListener('focus', () => {
-                openCitySuggestions();
-                ensureBrazilianCitiesLoaded().then(() => {
-                    if (isCityDropdownOpen()) renderCitySuggestions();
-                });
-            });
-
-            cityInput.addEventListener('input', () => {
-                state.cityHighlightIndex = -1;
-                updateCityClearButton();
-                openCitySuggestions();
-            });
-
-            cityInput.addEventListener('keydown', (e) => {
-                const rows = Array.from(document.querySelectorAll('#citySuggestions [data-city-option]'));
-                if (e.key === 'ArrowDown') {
-                    e.preventDefault();
-                    if (!isCityDropdownOpen()) openCitySuggestions();
-                    const updatedRows = document.querySelectorAll('#citySuggestions [data-city-option]');
-                    if (!updatedRows.length) return;
-                    state.cityHighlightIndex = (state.cityHighlightIndex + 1) % updatedRows.length;
-                    updateCityHighlight();
-                } else if (e.key === 'ArrowUp') {
-                    if (!isCityDropdownOpen() || !rows.length) return;
-                    e.preventDefault();
-                    state.cityHighlightIndex = (state.cityHighlightIndex - 1 + rows.length) % rows.length;
-                    updateCityHighlight();
-                } else if (e.key === 'Enter' && isCityDropdownOpen() && state.cityHighlightIndex >= 0 && rows[state.cityHighlightIndex]) {
-                    e.preventDefault();
-                    const target = rows[state.cityHighlightIndex];
-                    if (target.dataset.cityAction === 'use-location') {
-                        handleUseMyLocation();
-                    } else if (target.dataset.cityValue) {
-                        selectCitySuggestion(target.dataset.cityValue);
-                    }
-                } else if (e.key === 'Escape' && isCityDropdownOpen()) {
-                    e.stopPropagation();
-                    closeCitySuggestions();
-                }
-            });
-
-            citySuggestionsEl.addEventListener('click', (e) => {
-                const locBtn = e.target.closest('[data-city-action="use-location"]');
-                if (locBtn) {
-                    e.stopPropagation();
-                    handleUseMyLocation();
-                    return;
-                }
-                const cityBtn = e.target.closest('[data-city-value]');
-                if (cityBtn) {
-                    e.stopPropagation();
-                    selectCitySuggestion(cityBtn.dataset.cityValue);
-                }
-            });
-
-            document.getElementById('btnUseMyLocationInline').addEventListener('click', (e) => {
-                e.stopPropagation();
-                handleUseMyLocation();
-            });
-
-            document.getElementById('btnClearCity').addEventListener('click', (e) => {
-                e.stopPropagation();
-                cityInput.value = '';
-                updateCityClearButton();
-                closeCitySuggestions();
-                loadListings({ recordSearch: false });
-            });
-
-            document.addEventListener('click', (e) => {
-                if (!cityWrap.contains(e.target)) {
-                    closeCitySuggestions();
-                }
-            });
 
             document.querySelectorAll('[data-nav-filter]').forEach((btn) => {
                 btn.addEventListener('click', () => {
@@ -1844,7 +2003,7 @@
 
             document.getElementById('searchForm').addEventListener('submit', (e) => {
                 e.preventDefault();
-                closeCitySuggestions();
+                searchCityCtrl.close();
                 state.activeCategoryId = null;
                 renderQuickCategories();
                 loadListings({ recordSearch: true });
@@ -1888,6 +2047,11 @@
 
             document.addEventListener('keydown', (e) => {
                 if (e.key === 'Escape') {
+                    const anyCityOpen = cityControllers.some((c) => c.isOpen());
+                    if (anyCityOpen) {
+                        cityControllers.forEach((c) => c.close());
+                        return;
+                    }
                     document.querySelectorAll('.modal-backdrop:not(.hidden)').forEach((m) => closeModal(m.id));
                 }
             });
@@ -1920,6 +2084,9 @@
                 const priceRaw = document.getElementById('pubPrice').value;
                 const modality = document.getElementById('pubModality').value;
                 const userDeadline = document.getElementById('pubDeadline').value.trim();
+                const parsedPubLoc = parseCityStateInput(document.getElementById('pubCity').value);
+                const pubCityVal = parsedPubLoc.city || null;
+                const pubStateVal = (document.getElementById('pubState').value.trim() || parsedPubLoc.state || '').toUpperCase() || null;
 
                 const modePrefixes = {
                     diaria: 'Diária',
@@ -1939,8 +2106,8 @@
                     description: document.getElementById('pubDescription').value.trim(),
                     modality,
                     deadline_text: deadlineText,
-                    city: modality === 'remoto' ? null : (document.getElementById('pubCity').value.trim() || null),
-                    state: modality === 'remoto' ? null : (document.getElementById('pubState').value.trim().toUpperCase() || null),
+                    city: modality === 'remoto' ? null : pubCityVal,
+                    state: modality === 'remoto' ? null : pubStateVal,
                     neighborhood: modality === 'remoto' ? null : (document.getElementById('pubNeighborhood').value.trim() || null),
                     tags: []
                 });
@@ -1955,6 +2122,7 @@
                 }
 
                 e.target.reset();
+                pubCityCtrl?.syncClear();
                 closeModal('modalPublish');
                 showToast('Publicado com sucesso!');
                 clearAllFilters();
@@ -2025,10 +2193,14 @@
             document.getElementById('profileForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if (!state.user) return;
+                const parsedProfLoc = parseCityStateInput(document.getElementById('profCity').value);
+                const profCityVal = parsedProfLoc.city;
+                const profStateVal = (document.getElementById('profState').value.trim() || parsedProfLoc.state || '').toUpperCase();
+
                 const { data, error } = await updateProfile(state.user.id, {
                     display_name: document.getElementById('profName').value.trim(),
-                    city: document.getElementById('profCity').value.trim(),
-                    state: document.getElementById('profState').value.trim(),
+                    city: profCityVal,
+                    state: profStateVal,
                     neighborhood: document.getElementById('profNeighborhood').value.trim(),
                     bio: document.getElementById('profBio').value.trim()
                 });
@@ -2037,6 +2209,9 @@
                     return;
                 }
                 state.user.profile = data;
+                document.getElementById('profCity').value = data?.city || '';
+                document.getElementById('profState').value = data?.state || '';
+                profCityCtrl?.syncClear();
                 updateAuthUI();
                 showToast('Perfil atualizado!');
             });
