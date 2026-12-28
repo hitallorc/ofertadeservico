@@ -740,7 +740,7 @@
             else if (state.activeTab === 'offer') titleEl.textContent = 'Ofertas de Serviço';
             else titleEl.textContent = 'Serviços e Tarefas Recentes';
 
-            const { data, error, isDemo } = await fetchListings({
+            const { data, error, isDemo, realCount = 0 } = await fetchListings({
                 query,
                 type: state.activeTab,
                 category,
@@ -757,6 +757,7 @@
             state.listings = data;
             renderListings(data);
 
+            // Salva apenas buscas com Supabase ativo, usando realCount para não mascarar demanda reprimida
             if (recordSearch && query && !isDemo) {
                 logSearch({
                     userId: state.user?.id || null,
@@ -764,7 +765,7 @@
                     listingType: state.activeTab,
                     city: city || state.user?.profile?.city || null,
                     state: state.user?.profile?.state || null,
-                    resultsCount: data.length
+                    resultsCount: realCount
                 });
             }
         }
@@ -775,15 +776,44 @@
             state.activeListing = item;
 
             const isOffer = item.type === 'offer';
+            const isDemoItem = Boolean(item.is_demo) || String(item.id).startsWith('demo-');
             const badgeClass = isOffer ? 'badge-offer' : 'badge-request';
             const badgeText = isOffer ? 'Oferta de Serviço' : 'Busca Profissional';
             const isOwner = state.user && state.user.id === item.user_id;
+            const cityLabel = [item.city, item.state].filter(Boolean).join(' - ');
             const loc = item.modality === 'remoto'
                 ? 'Remoto (online)'
-                : [item.city, item.state].filter(Boolean).join(' - ') || item.modality;
+                : item.modality === 'hibrido'
+                    ? (cityLabel ? `Híbrido · ${cityLabel}` : 'Híbrido')
+                    : (cityLabel || 'Presencial');
             const tagsHtml = (item.tags || []).map((t) => `<span class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">#${escapeHtml(t)}</span>`).join(' ');
 
+            const testNoticeHtml = isDemoItem ? `
+                <div class="mb-4 mr-6 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm text-amber-950">
+                    <p class="font-bold">⚠️ Anúncio de teste (exemplo ilustrativo)</p>
+                    <p class="mt-0.5 text-amber-900 leading-relaxed">
+                        Este anúncio não é real — ele está aqui apenas para mostrar como a plataforma funciona. Não é possível iniciar negociação por aqui.
+                    </p>
+                </div>
+            ` : '';
+
+            const actionHtml = isDemoItem
+                ? `
+                    <div class="space-y-2">
+                        <button type="button" disabled class="w-full bg-slate-200 text-slate-500 text-sm font-semibold py-2.5 rounded-xl cursor-not-allowed">
+                            Negociação indisponível em anúncio de teste
+                        </button>
+                        <button id="btnPublishRealFromDemo" type="button" class="w-full bg-navy hover:bg-navy-dark text-white text-sm font-semibold py-2.5 rounded-xl transition">
+                            ${isOffer ? 'Anunciar um serviço real' : 'Publicar um pedido real'}
+                        </button>
+                    </div>
+                `
+                : isOwner
+                    ? `<p class="text-xs text-center text-slate-500 bg-slate-50 py-2.5 rounded-xl">Este é o seu anúncio. Gerencie-o pelo seu Perfil.</p>`
+                    : `<button id="btnStartChat" type="button" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">Negociar pelo Chat</button>`;
+
             document.getElementById('detailContent').innerHTML = `
+                ${testNoticeHtml}
                 <div class="pr-6">
                     <span class="${badgeClass} text-[11px] font-semibold px-2.5 py-0.5 rounded-full">${badgeText}</span>
                     <h3 class="text-2xl font-bold text-navy mt-3">${escapeHtml(item.title)}</h3>
@@ -800,16 +830,17 @@
                             <p class="text-xs text-slate-500">${item.profiles?.rating_count > 0 ? `★ ${Number(item.profiles.rating_avg).toFixed(1)} (${item.profiles.rating_count} avaliações)` : 'Novo na plataforma'}</p>
                         </div>
                     </div>
-                    ${!isOwner ? `<button id="btnReportListing" type="button" class="text-xs text-slate-400 hover:text-red-600 underline">Denunciar</button>` : ''}
+                    ${(!isOwner && !isDemoItem) ? `<button id="btnReportListing" type="button" class="text-xs text-slate-400 hover:text-red-600 underline">Denunciar</button>` : ''}
                 </div>
                 <div class="mt-5">
-                    ${isOwner
-                        ? `<p class="text-xs text-center text-slate-500 bg-slate-50 py-2.5 rounded-xl">Este é o seu anúncio. Gerencie-o pelo seu Perfil.</p>`
-                        : `<button id="btnStartChat" type="button" class="w-full bg-navy hover:bg-navy-dark text-white font-semibold py-2.5 rounded-xl transition">Negociar pelo Chat</button>`
-                    }
+                    ${actionHtml}
                 </div>
             `;
 
+            document.getElementById('btnPublishRealFromDemo')?.addEventListener('click', () => {
+                closeModal('modalDetail');
+                openPublishModal(isOffer ? 'offer' : 'request');
+            });
             document.getElementById('btnStartChat')?.addEventListener('click', handleStartChat);
             document.getElementById('btnReportListing')?.addEventListener('click', () => {
                 if (!state.user) return openModal('modalAuth');
@@ -817,7 +848,7 @@
             });
 
             openModal('modalDetail');
-            if (!String(item.id).startsWith('demo-')) {
+            if (!isDemoItem) {
                 logEvent({
                     userId: state.user?.id || null,
                     eventType: 'view_listing',
@@ -839,7 +870,7 @@
                 return;
             }
             const item = state.activeListing;
-            if (!item || item.user_id === state.user.id) return;
+            if (!item || item.is_demo || String(item.id).startsWith('demo-') || item.user_id === state.user.id) return;
 
             const { data: chat, error } = await getOrCreateChat({
                 listingId: item.id,
