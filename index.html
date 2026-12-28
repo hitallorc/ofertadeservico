@@ -137,9 +137,9 @@
                     </div>
                 </div>
 
-                <!-- Barra de busca única com cidade integrada -->
+                <!-- Barra de busca única com cidade (autocomplete + GPS) -->
                 <form id="searchForm" class="mt-6 max-w-4xl mx-auto">
-                    <div class="flex flex-col sm:flex-row sm:items-center bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm gap-1 sm:gap-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm gap-1 sm:gap-0 relative">
                         <div class="flex-1 flex items-center px-3 py-1.5 min-w-0">
                             <input
                                 id="searchInput"
@@ -149,7 +149,9 @@
                             />
                         </div>
                         <div class="hidden sm:block w-px h-7 bg-slate-200 shrink-0"></div>
-                        <div class="flex items-center gap-1.5 px-3 py-1.5 border-t sm:border-t-0 border-slate-100 sm:w-56 shrink-0">
+
+                        <!-- Campo Cidade com Autocomplete + Usar minha localização -->
+                        <div id="cityAutocompleteWrap" class="relative flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 border-t sm:border-t-0 border-slate-100 sm:w-[17.5rem] shrink-0">
                             <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
@@ -157,11 +159,52 @@
                             <input
                                 id="searchCityInput"
                                 type="text"
+                                autocomplete="off"
+                                role="combobox"
+                                aria-autocomplete="list"
+                                aria-expanded="false"
+                                aria-controls="citySuggestions"
                                 placeholder="Cidade (ex: Minaçu - GO)"
-                                class="w-full text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none min-w-0"
+                                class="flex-1 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none min-w-0 bg-transparent"
                             />
+                            <button
+                                id="btnClearCity"
+                                type="button"
+                                title="Limpar cidade"
+                                aria-label="Limpar cidade"
+                                class="hidden p-1 text-slate-400 hover:text-slate-700 rounded-md transition shrink-0"
+                            >
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                            <button
+                                id="btnUseMyLocationInline"
+                                type="button"
+                                title="Usar minha localização"
+                                aria-label="Usar minha localização"
+                                class="p-1.5 text-navy/70 hover:text-navy hover:bg-slate-100 rounded-lg transition shrink-0"
+                            >
+                                <svg id="iconLocationTarget" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" />
+                                    <circle cx="12" cy="12" r="5.25" />
+                                    <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                                </svg>
+                                <svg id="iconLocationSpinner" class="hidden w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path>
+                                </svg>
+                            </button>
+
+                            <!-- Lista suspensa de sugestões -->
+                            <div
+                                id="citySuggestions"
+                                role="listbox"
+                                class="hidden absolute left-0 right-0 sm:left-auto sm:w-[19rem] top-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-lg z-40 overflow-hidden text-left"
+                            ></div>
                         </div>
-                        <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2 shrink-0">
+
+                        <button type="submit" class="bg-navy hover:bg-navy-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition flex items-center justify-center gap-2 shrink-0 sm:ml-1">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                             </svg>
@@ -607,6 +650,31 @@
         } from './js/chat.js';
 
         const INITIAL_VISIBLE_COUNT = 6;
+        const CITY_CACHE_KEY = 'ofertadeservico_br_cities_v1';
+        const CITY_CACHE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 dias
+
+        const FALLBACK_CITIES = [
+            'Minaçu - GO', 'Goiânia - GO', 'Aparecida de Goiânia - GO', 'Anápolis - GO',
+            'Brasília - DF', 'Niquelândia - GO', 'Uruaçu - GO', 'Porangatu - GO',
+            'Campinaçu - GO', 'Cavalcante - GO', 'São Paulo - SP', 'Rio de Janeiro - RJ',
+            'Belo Horizonte - MG', 'Uberlândia - MG', 'Campinas - SP', 'Curitiba - PR',
+            'Florianópolis - SC', 'Porto Alegre - RS', 'Salvador - BA', 'Recife - PE',
+            'Fortaleza - CE', 'Manaus - AM', 'Belém - PA', 'Palmas - TO',
+            'Cuiabá - MT', 'Campo Grande - MS', 'Vitória - ES', 'Natal - RN',
+            'João Pessoa - PB', 'Maceió - AL', 'Aracaju - SE', 'Teresina - PI',
+            'São Luís - MA', 'Porto Velho - RO', 'Rio Branco - AC', 'Macapá - AP',
+            'Boa Vista - RR'
+        ];
+
+        const STATE_NAME_TO_UF = {
+            'acre': 'AC', 'alagoas': 'AL', 'amapa': 'AP', 'amazonas': 'AM',
+            'bahia': 'BA', 'ceara': 'CE', 'distrito federal': 'DF', 'espirito santo': 'ES',
+            'goias': 'GO', 'maranhao': 'MA', 'mato grosso': 'MT', 'mato grosso do sul': 'MS',
+            'minas gerais': 'MG', 'para': 'PA', 'paraiba': 'PB', 'parana': 'PR',
+            'pernambuco': 'PE', 'piaui': 'PI', 'rio de janeiro': 'RJ', 'rio grande do norte': 'RN',
+            'rio grande do sul': 'RS', 'rondonia': 'RO', 'roraima': 'RR', 'santa catarina': 'SC',
+            'sao paulo': 'SP', 'sergipe': 'SE', 'tocantins': 'TO'
+        };
 
         // 8 atalhos visuais com ícones SVG limpos (fáceis de bater o olho no celular)
         const QUICK_CATEGORIES = [
@@ -688,10 +756,12 @@
             activeChat: null,
             unsubscribeChat: null,
             selectedStar: 5,
-            deferredInstallPrompt: null
+            deferredInstallPrompt: null,
+            locating: false,
+            cityHighlightIndex: -1
         };
 
-        // Helpers de segurança
+        // Helpers de segurança e texto
         function escapeHtml(value) {
             return String(value ?? '')
                 .replace(/&/g, '&amp;')
@@ -699,6 +769,14 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function normalizeText(value) {
+            return String(value ?? '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
         }
 
         function safeUrl(url) {
@@ -746,6 +824,334 @@
                 return { city: match[1].trim(), state: match[2].toUpperCase() };
             }
             return { city: text, state: '' };
+        }
+
+        // --- Autocomplete de Cidades (IBGE + Cache + Fallback) & Geolocalização ---
+        function buildCityEntries(labels) {
+            const seen = new Set();
+            const out = [];
+            for (const label of labels) {
+                const clean = String(label || '').trim();
+                if (!clean) continue;
+                const norm = normalizeText(clean);
+                if (seen.has(norm)) continue;
+                seen.add(norm);
+                out.push({ label: clean, norm });
+            }
+            return out;
+        }
+
+        let allCities = buildCityEntries(FALLBACK_CITIES);
+        let citiesLoadedFromIbge = false;
+        let citiesFetchPromise = null;
+
+        function mergeListingCitiesIntoSuggestions() {
+            const dynamic = state.listings
+                .map((item) => [item.city, item.state].filter(Boolean).join(' - '))
+                .filter(Boolean);
+            if (!dynamic.length) return;
+            const existing = new Set(allCities.map((c) => c.norm));
+            for (const label of dynamic) {
+                const norm = normalizeText(label);
+                if (!existing.has(norm)) {
+                    existing.add(norm);
+                    allCities.push({ label, norm });
+                }
+            }
+        }
+
+        async function ensureBrazilianCitiesLoaded() {
+            if (citiesLoadedFromIbge) return;
+            if (citiesFetchPromise) return citiesFetchPromise;
+
+            citiesFetchPromise = (async () => {
+                try {
+                    const cachedRaw = localStorage.getItem(CITY_CACHE_KEY);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (
+                            cached &&
+                            Array.isArray(cached.cities) &&
+                            cached.cities.length > 5000 &&
+                            Date.now() - (cached.updatedAt || 0) < CITY_CACHE_TTL_MS
+                        ) {
+                            allCities = buildCityEntries([...cached.cities, ...FALLBACK_CITIES]);
+                            mergeListingCitiesIntoSuggestions();
+                            citiesLoadedFromIbge = true;
+                            return;
+                        }
+                    }
+                } catch {
+                    // Ignora cache inválido ou indisponível
+                }
+
+                try {
+                    const res = await fetch('https://servicodados.ibge.gov.br/api/v1/localidades/municipios?orderBy=nome');
+                    if (!res.ok) throw new Error(`IBGE HTTP ${res.status}`);
+                    const data = await res.json();
+                    if (!Array.isArray(data)) throw new Error('Resposta inesperada do IBGE');
+
+                    const labels = data
+                        .map((m) => {
+                            const name = m?.nome;
+                            const uf =
+                                m?.microrregiao?.mesorregiao?.UF?.sigla ||
+                                m?.['regiao-imediata']?.['regiao-intermediaria']?.UF?.sigla ||
+                                '';
+                            return name && uf ? `${name} - ${uf}` : '';
+                        })
+                        .filter(Boolean);
+
+                    if (labels.length > 1000) {
+                        allCities = buildCityEntries(labels);
+                        mergeListingCitiesIntoSuggestions();
+                        citiesLoadedFromIbge = true;
+                        try {
+                            localStorage.setItem(CITY_CACHE_KEY, JSON.stringify({
+                                updatedAt: Date.now(),
+                                cities: labels
+                            }));
+                        } catch {
+                            // Sem espaço no localStorage; mantém apenas em memória
+                        }
+                    }
+                } catch (err) {
+                    console.warn('Lista completa de cidades do IBGE indisponível no momento:', err);
+                } finally {
+                    citiesFetchPromise = null;
+                }
+            })();
+
+            return citiesFetchPromise;
+        }
+
+        function getCitySuggestions(rawQuery, max = 6) {
+            const q = normalizeText(rawQuery);
+            if (!q) {
+                const listingCities = state.listings
+                    .map((item) => [item.city, item.state].filter(Boolean).join(' - '))
+                    .filter(Boolean);
+                const defaults = buildCityEntries([...listingCities, ...FALLBACK_CITIES]);
+                return defaults.slice(0, 5);
+            }
+
+            const starts = [];
+            const wordStarts = [];
+            const contains = [];
+
+            for (const entry of allCities) {
+                if (entry.norm.startsWith(q)) {
+                    starts.push(entry);
+                } else if (entry.norm.includes(` ${q}`)) {
+                    wordStarts.push(entry);
+                } else if (entry.norm.includes(q)) {
+                    contains.push(entry);
+                }
+            }
+
+            const byPt = (a, b) => a.label.localeCompare(b.label, 'pt-BR');
+            starts.sort(byPt);
+            wordStarts.sort(byPt);
+            contains.sort(byPt);
+
+            return [...starts, ...wordStarts, ...contains].slice(0, max);
+        }
+
+        function updateCityClearButton() {
+            const input = document.getElementById('searchCityInput');
+            const clearBtn = document.getElementById('btnClearCity');
+            clearBtn.classList.toggle('hidden', !input.value.trim());
+        }
+
+        function isCityDropdownOpen() {
+            return !document.getElementById('citySuggestions').classList.contains('hidden');
+        }
+
+        function closeCitySuggestions() {
+            document.getElementById('citySuggestions').classList.add('hidden');
+            document.getElementById('searchCityInput').setAttribute('aria-expanded', 'false');
+            state.cityHighlightIndex = -1;
+        }
+
+        function openCitySuggestions() {
+            renderCitySuggestions();
+            document.getElementById('citySuggestions').classList.remove('hidden');
+            document.getElementById('searchCityInput').setAttribute('aria-expanded', 'true');
+        }
+
+        function updateCityHighlight() {
+            const rows = document.querySelectorAll('#citySuggestions [data-city-option]');
+            rows.forEach((row, idx) => {
+                const isActive = idx === state.cityHighlightIndex;
+                row.classList.toggle('bg-slate-100', isActive);
+            });
+        }
+
+        function renderCityLabelHtml(label) {
+            const parts = label.split(' - ');
+            if (parts.length === 2) {
+                return `<span class="font-semibold text-slate-800">${escapeHtml(parts[0])}</span> <span class="text-slate-400">· ${escapeHtml(parts[1])}</span>`;
+            }
+            return `<span class="font-semibold text-slate-800">${escapeHtml(label)}</span>`;
+        }
+
+        function renderCitySuggestions() {
+            const box = document.getElementById('citySuggestions');
+            const rawQuery = document.getElementById('searchCityInput').value.trim();
+            const matches = getCitySuggestions(rawQuery, 6);
+
+            const locButtonHtml = `
+                <button
+                    type="button"
+                    role="option"
+                    data-city-option="true"
+                    data-city-action="use-location"
+                    ${state.locating ? 'disabled' : ''}
+                    class="w-full px-3.5 py-2.5 flex items-center gap-2.5 text-sm font-semibold text-navy hover:bg-slate-50 border-b border-slate-100 transition text-left disabled:opacity-70"
+                >
+                    ${state.locating
+                        ? `<svg class="w-4 h-4 animate-spin shrink-0 text-navy" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4Z"></path></svg><span>Buscando sua localização...</span>`
+                        : `<svg class="w-4 h-4 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2.25v2.5m0 14.5v2.5M2.25 12h2.5m14.5 0h2.5" /><circle cx="12" cy="12" r="5.25" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg><span>Usar minha localização</span>`
+                    }
+                </button>
+            `;
+
+            let listHtml = '';
+            if (matches.length > 0) {
+                const sectionTitle = rawQuery ? 'Cidades sugeridas' : 'Sugestões rápidas';
+                listHtml = `
+                    <p class="px-3.5 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wide text-slate-400">${sectionTitle}</p>
+                    <div class="max-h-60 overflow-y-auto pb-1">
+                        ${matches.map((entry) => `
+                            <button
+                                type="button"
+                                role="option"
+                                data-city-option="true"
+                                data-city-value="${escapeHtml(entry.label)}"
+                                class="w-full px-3.5 py-2 flex items-center gap-2.5 text-sm hover:bg-slate-50 transition text-left"
+                            >
+                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                </svg>
+                                <span class="truncate">${renderCityLabelHtml(entry.label)}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                const msg = citiesFetchPromise
+                    ? 'Carregando cidades do Brasil...'
+                    : `Nenhuma cidade encontrada para "${escapeHtml(rawQuery)}".`;
+                listHtml = `<p class="px-3.5 py-3 text-xs text-slate-500">${msg}</p>`;
+            }
+
+            box.innerHTML = locButtonHtml + listHtml;
+            updateCityHighlight();
+        }
+
+        function setLocatingUI(isLocating) {
+            state.locating = isLocating;
+            document.getElementById('iconLocationTarget').classList.toggle('hidden', isLocating);
+            document.getElementById('iconLocationSpinner').classList.toggle('hidden', !isLocating);
+            document.getElementById('btnUseMyLocationInline').disabled = isLocating;
+            if (isCityDropdownOpen()) renderCitySuggestions();
+        }
+
+        async function reverseGeocode(lat, lon) {
+            // 1. Principal: BigDataCloud (voltado para chamadas diretas no navegador, sem chave)
+            try {
+                const bdcRes = await fetch(
+                    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=pt`
+                );
+                if (bdcRes.ok) {
+                    const d = await bdcRes.json();
+                    const city = (d.city || d.locality || '').trim();
+                    let uf = '';
+                    if (typeof d.principalSubdivisionCode === 'string' && d.principalSubdivisionCode.includes('-')) {
+                        uf = d.principalSubdivisionCode.split('-').pop().toUpperCase();
+                    }
+                    if (!uf && d.principalSubdivision) {
+                        uf = STATE_NAME_TO_UF[normalizeText(d.principalSubdivision)] || '';
+                    }
+                    if (city) {
+                        return uf && uf.length === 2 ? `${city} - ${uf}` : city;
+                    }
+                }
+            } catch {
+                // Tenta reserva abaixo
+            }
+
+            // 2. Reserva: OpenStreetMap Nominatim
+            try {
+                const nomRes = await fetch(
+                    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&zoom=10&accept-language=pt-BR`
+                );
+                if (nomRes.ok) {
+                    const d = await nomRes.json();
+                    const addr = d.address || {};
+                    const city = (addr.city || addr.town || addr.village || addr.municipality || '').trim();
+                    let uf = '';
+                    const iso = addr['ISO3166-2-lvl4'];
+                    if (typeof iso === 'string' && iso.includes('-')) {
+                        uf = iso.split('-').pop().toUpperCase();
+                    }
+                    if (!uf && addr.state) {
+                        uf = STATE_NAME_TO_UF[normalizeText(addr.state)] || '';
+                    }
+                    if (city) {
+                        return uf && uf.length === 2 ? `${city} - ${uf}` : city;
+                    }
+                }
+            } catch {
+                // Falha nos dois serviços
+            }
+
+            return null;
+        }
+
+        function handleUseMyLocation() {
+            if (state.locating) return;
+            if (!('geolocation' in navigator)) {
+                showToast('Seu navegador não permite localização automática. Digite sua cidade.');
+                return;
+            }
+
+            setLocatingUI(true);
+
+            navigator.geolocation.getCurrentPosition(
+                async (pos) => {
+                    const label = await reverseGeocode(pos.coords.latitude, pos.coords.longitude);
+                    setLocatingUI(false);
+                    if (label) {
+                        document.getElementById('searchCityInput').value = label;
+                        updateCityClearButton();
+                        closeCitySuggestions();
+                        showToast(`Localização definida: ${label}`);
+                        await loadListings({ recordSearch: false });
+                    } else {
+                        showToast('Não foi possível identificar sua cidade. Digite o nome dela.');
+                    }
+                },
+                (err) => {
+                    setLocatingUI(false);
+                    if (err?.code === 1) {
+                        showToast('Permissão negada. Libere a localização no navegador ou digite a cidade.');
+                    } else if (err?.code === 3) {
+                        showToast('A localização demorou demais. Tente novamente ou digite a cidade.');
+                    } else {
+                        showToast('Não conseguimos obter sua localização agora. Digite sua cidade.');
+                    }
+                },
+                { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 }
+            );
+        }
+
+        function selectCitySuggestion(cityLabel) {
+            document.getElementById('searchCityInput').value = cityLabel;
+            updateCityClearButton();
+            closeCitySuggestions();
+            loadListings({ recordSearch: false });
         }
 
         function showToast(msg) {
@@ -944,6 +1350,7 @@
             }
 
             state.listings = data;
+            mergeListingCitiesIntoSuggestions();
 
             const hasActiveFilter = Boolean(
                 query || rawCity || quickCat || state.activeTab !== 'all'
@@ -1306,6 +1713,8 @@
         function clearAllFilters() {
             document.getElementById('searchInput').value = '';
             document.getElementById('searchCityInput').value = '';
+            updateCityClearButton();
+            closeCitySuggestions();
             state.activeCategoryId = null;
             state.showAllListings = false;
             setActivePill('all');
@@ -1321,6 +1730,85 @@
             });
 
             document.getElementById('btnClearFiltersEmpty').addEventListener('click', clearAllFilters);
+
+            // Eventos do campo de cidade (Autocomplete + GPS)
+            const cityInput = document.getElementById('searchCityInput');
+            const cityWrap = document.getElementById('cityAutocompleteWrap');
+            const citySuggestionsEl = document.getElementById('citySuggestions');
+
+            cityInput.addEventListener('focus', () => {
+                openCitySuggestions();
+                ensureBrazilianCitiesLoaded().then(() => {
+                    if (isCityDropdownOpen()) renderCitySuggestions();
+                });
+            });
+
+            cityInput.addEventListener('input', () => {
+                state.cityHighlightIndex = -1;
+                updateCityClearButton();
+                openCitySuggestions();
+            });
+
+            cityInput.addEventListener('keydown', (e) => {
+                const rows = Array.from(document.querySelectorAll('#citySuggestions [data-city-option]'));
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (!isCityDropdownOpen()) openCitySuggestions();
+                    const updatedRows = document.querySelectorAll('#citySuggestions [data-city-option]');
+                    if (!updatedRows.length) return;
+                    state.cityHighlightIndex = (state.cityHighlightIndex + 1) % updatedRows.length;
+                    updateCityHighlight();
+                } else if (e.key === 'ArrowUp') {
+                    if (!isCityDropdownOpen() || !rows.length) return;
+                    e.preventDefault();
+                    state.cityHighlightIndex = (state.cityHighlightIndex - 1 + rows.length) % rows.length;
+                    updateCityHighlight();
+                } else if (e.key === 'Enter' && isCityDropdownOpen() && state.cityHighlightIndex >= 0 && rows[state.cityHighlightIndex]) {
+                    e.preventDefault();
+                    const target = rows[state.cityHighlightIndex];
+                    if (target.dataset.cityAction === 'use-location') {
+                        handleUseMyLocation();
+                    } else if (target.dataset.cityValue) {
+                        selectCitySuggestion(target.dataset.cityValue);
+                    }
+                } else if (e.key === 'Escape' && isCityDropdownOpen()) {
+                    e.stopPropagation();
+                    closeCitySuggestions();
+                }
+            });
+
+            citySuggestionsEl.addEventListener('click', (e) => {
+                const locBtn = e.target.closest('[data-city-action="use-location"]');
+                if (locBtn) {
+                    e.stopPropagation();
+                    handleUseMyLocation();
+                    return;
+                }
+                const cityBtn = e.target.closest('[data-city-value]');
+                if (cityBtn) {
+                    e.stopPropagation();
+                    selectCitySuggestion(cityBtn.dataset.cityValue);
+                }
+            });
+
+            document.getElementById('btnUseMyLocationInline').addEventListener('click', (e) => {
+                e.stopPropagation();
+                handleUseMyLocation();
+            });
+
+            document.getElementById('btnClearCity').addEventListener('click', (e) => {
+                e.stopPropagation();
+                cityInput.value = '';
+                updateCityClearButton();
+                closeCitySuggestions();
+                loadListings({ recordSearch: false });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!cityWrap.contains(e.target)) {
+                    closeCitySuggestions();
+                }
+            });
 
             document.querySelectorAll('[data-nav-filter]').forEach((btn) => {
                 btn.addEventListener('click', () => {
@@ -1356,6 +1844,7 @@
 
             document.getElementById('searchForm').addEventListener('submit', (e) => {
                 e.preventDefault();
+                closeCitySuggestions();
                 state.activeCategoryId = null;
                 renderQuickCategories();
                 loadListings({ recordSearch: true });
@@ -1635,6 +2124,9 @@
             state.user = await getCurrentUser();
             updateAuthUI();
             await loadListings();
+
+            // Carrega a lista de municípios do IBGE em segundo plano para digitação instantânea
+            ensureBrazilianCitiesLoaded();
 
             onAuthStateChange(async () => {
                 state.user = await getCurrentUser();
