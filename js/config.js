@@ -5,9 +5,10 @@ export const SUPABASE_URL = 'https://lfqigmawoamfrasczuwe.supabase.co';
 export const SUPABASE_ANON_KEY = 'sb_publishable_Jz4Y_-Oy9bBSWH0BGajRPA_wW5wdkxn';
 
 // Chave Pix para o lembrete de doação voluntária
+// Recomendação: prefira uma chave aleatória (EVP) ou e-mail do projeto no lugar de CPF pessoal
 export const DONATION_CONFIG = {
-    pixKey: '028.821.641-57',
-    beneficiary: 'Oferta de Serviço - Stephanny'
+    pixKey: '',
+    beneficiary: 'Oferta de Serviço'
 };
 
 export const CATEGORIES = [
@@ -25,10 +26,14 @@ export const CATEGORIES = [
 ];
 
 export function isSupabaseConfigured() {
+    const url = (SUPABASE_URL || '').trim();
+    const key = (SUPABASE_ANON_KEY || '').trim();
+
     return (
-        Boolean(SUPABASE_URL) &&
-        Boolean(SUPABASE_ANON_KEY) &&
-        !SUPABASE_ANON_KEY.includes('sb_publishable_Jz4Y_-Oy9bBSWH0BGajRPA_wW5wdkxn')
+        url.startsWith('https://') &&
+        !url.includes('COLE_SUA_') &&
+        key.length > 0 &&
+        !key.includes('COLE_SUA_')
     );
 }
 
