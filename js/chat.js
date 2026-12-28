@@ -93,6 +93,71 @@ export async function sendMessage({ chatId, senderId, content }) {
     return { data, error };
 }
 
+// Retorna o total e o mapa { [chat_id]: quantidade } de mensagens não lidas recebidas
+export async function fetchUnreadCounts(userId) {
+    if (!isSupabaseConfigured() || !userId) {
+        return { total: 0, byChat: {}, error: null };
+    }
+
+    const { data, count, error } = await supabase
+        .from('messages')
+        .select('chat_id', { count: 'exact' })
+        .neq('sender_id', userId)
+        .is('read_at', null);
+
+    if (error) {
+        return { total: 0, byChat: {}, error };
+    }
+
+    const byChat = {};
+    for (const row of (data || [])) {
+        byChat[row.chat_id] = (byChat[row.chat_id] || 0) + 1;
+    }
+
+    return {
+        total: typeof count === 'number' ? count : (data || []).length,
+        byChat,
+        error: null
+    };
+}
+
+// Marca as mensagens recebidas de um chat como lidas via RPC segura
+export async function markChatAsRead(chatId) {
+    if (!isSupabaseConfigured() || !chatId) return { updated: 0, error: null };
+
+    const { data, error } = await supabase.rpc('mark_chat_messages_read', {
+        p_chat_id: chatId
+    });
+
+    return { updated: Number(data) || 0, error };
+}
+
+// Escuta em tempo real novas mensagens recebidas em qualquer chat do usuário (filtrado pelo RLS)
+export function subscribeToIncomingMessages(userId, onIncoming) {
+    if (!isSupabaseConfigured() || !userId) return () => {};
+
+    const channel = supabase
+        .channel(`unread-messages-${userId}`)
+        .on(
+            'postgres_changes',
+            {
+                event: 'INSERT',
+                schema: 'public',
+                table: 'messages'
+            },
+            (payload) => {
+                if (payload.new && payload.new.sender_id !== userId) {
+                    onIncoming(payload.new);
+                }
+            }
+        )
+        .subscribe();
+
+    return () => {
+        supabase.removeChannel(channel);
+    };
+}
+
 export function subscribeToChat(chatId, onMessage) {
     if (!isSupabaseConfigured() || !chatId) return () => {};
 
